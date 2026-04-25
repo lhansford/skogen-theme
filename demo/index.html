@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skogen Theme Demo</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <h1>Skogen Theme</h1>
+  <p>A dark theme inspired by the forest floor. Try selecting this text to see the selection colors.</p>
+
+  <section>
+    <h2>Color Palette</h2>
+    <div class="palette">
+      <div class="swatch">
+        <div class="swatch-color" style="background:#2a2a26"></div>
+        <div class="swatch-info"><span class="swatch-name">Background</span><span class="swatch-hex">#2a2a26</span></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#D0D0D2"></div>
+        <div class="swatch-info"><span class="swatch-name">Foreground</span><span class="swatch-hex">#D0D0D2</span></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#515b62"></div>
+        <div class="swatch-info"><span class="swatch-name">Comment</span><span class="swatch-hex">#515b62</span></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#A1A1A3"></div>
+        <div class="swatch-info"><span class="swatch-name">Constant</span><span class="swatch-hex">#A1A1A3</span></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#4E683E"></div>
+        <div class="swatch-info"><span class="swatch-name">String</span><span class="swatch-hex">#4E683E</span></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#7D9863"></div>
+        <div class="swatch-info"><span class="swatch-name">Variable</span><span class="swatch-hex">#7D9863</span></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#D0883E"></div>
+        <div class="swatch-info"><span class="swatch-name">Keyword</span><span class="swatch-hex">#D0883E</span></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#FF8445"></div>
+        <div class="swatch-info"><span class="swatch-name">Primitive</span><span class="swatch-hex">#FF8445</span></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#FFF7D0"></div>
+        <div class="swatch-info"><span class="swatch-name">Type</span><span class="swatch-hex">#FFF7D0</span></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#ff7a7a"></div>
+        <div class="swatch-info"><span class="swatch-name">Number</span><span class="swatch-hex">#ff7a7a</span></div>
+      </div>
+    </div>
+
+    <h3>ANSI 16 Colors</h3>
+    <div class="ansi-palette">
+      <div class="ansi-swatch" style="background:#000000;color:#D0D0D2">Black<br>#000000</div>
+      <div class="ansi-swatch" style="background:#E25E3E;color:#2a2a26">Red<br>#E25E3E</div>
+      <div class="ansi-swatch" style="background:#7D9863;color:#2a2a26">Green<br>#7D9863</div>
+      <div class="ansi-swatch" style="background:#D0883E;color:#2a2a26">Yellow<br>#D0883E</div>
+      <div class="ansi-swatch" style="background:#176B87;color:#D0D0D2">Blue<br>#176B87</div>
+      <div class="ansi-swatch" style="background:#B0578D;color:#2a2a26">Magenta<br>#B0578D</div>
+      <div class="ansi-swatch" style="background:#4E683E;color:#D0D0D2;color:var(--fg)">Cyan<br>default</div>
+      <div class="ansi-swatch" style="background:#dddddd;color:#2a2a26">White<br>#dddddd</div>
+      <div class="ansi-swatch" style="background:#767676;color:#2a2a26">Bright Black<br>#767676</div>
+      <div class="ansi-swatch" style="background:#DF7861;color:#2a2a26">Bright Red<br>#DF7861</div>
+      <div class="ansi-swatch" style="background:#4E683E;color:#D0D0D2">Bright Green<br>#4E683E</div>
+      <div class="ansi-swatch" style="background:#FF8445;color:#2a2a26">Bright Yellow<br>#FF8445</div>
+      <div class="ansi-swatch" style="background:#72D8FD;color:#2a2a26">Bright Blue<br>#72D8FD</div>
+      <div class="ansi-swatch" style="background:#fd28ff;color:#2a2a26">Bright Magenta<br>#fd28ff</div>
+      <div class="ansi-swatch" style="background:#4E683E;color:var(--fg)">Bright Cyan<br>default</div>
+      <div class="ansi-swatch" style="background:#ffffff;color:#2a2a26">Bright White<br>#ffffff</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Syntax Highlighting</h2>
+
+    <div class="code-block">
+      <span class="lang-label">TypeScript</span><span class="tok-keyword">import</span> <span class="tok-punctuation">{</span> <span class="tok-type">Config</span><span class="tok-punctuation">,</span> <span class="tok-type">Logger</span> <span class="tok-punctuation">}</span> <span class="tok-keyword">from</span> <span class="tok-string">"./utils"</span><span class="tok-punctuation">;</span>
+
+<span class="tok-keyword">const</span> <span class="tok-variable">MAX_RETRIES</span> <span class="tok-keyword">=</span> <span class="tok-number">3</span><span class="tok-punctuation">;</span>
+<span class="tok-keyword">const</span> <span class="tok-variable">DEFAULT_NAME</span> <span class="tok-keyword">=</span> <span class="tok-string">"skogen"</span><span class="tok-punctuation">;</span>
+
+<span class="tok-comment">// Build the theme configuration</span>
+<span class="tok-keyword">interface</span> <span class="tok-type">ThemeOptions</span> <span class="tok-punctuation">{</span>
+  <span class="tok-variable">name</span><span class="tok-punctuation">:</span> <span class="tok-primitive">string</span><span class="tok-punctuation">;</span>
+  <span class="tok-variable">dark</span><span class="tok-punctuation">:</span> <span class="tok-primitive">boolean</span><span class="tok-punctuation">;</span>
+  <span class="tok-variable">colors</span><span class="tok-punctuation">:</span> <span class="tok-type">Record</span><span class="tok-punctuation">&lt;</span><span class="tok-primitive">string</span><span class="tok-punctuation">,</span> <span class="tok-primitive">string</span><span class="tok-punctuation">&gt;;</span>
+<span class="tok-punctuation">}</span>
+
+<span class="tok-keyword">function</span> <span class="tok-constant">createTheme</span><span class="tok-punctuation">(</span><span class="tok-variable">options</span><span class="tok-punctuation">:</span> <span class="tok-type">ThemeOptions</span><span class="tok-punctuation">):</span> <span class="tok-type">Config</span> <span class="tok-punctuation">{</span>
+  <span class="tok-keyword">const</span> <span class="tok-punctuation">{</span> <span class="tok-variable">name</span><span class="tok-punctuation">,</span> <span class="tok-variable">dark</span><span class="tok-punctuation">,</span> <span class="tok-variable">colors</span> <span class="tok-punctuation">}</span> <span class="tok-keyword">=</span> <span class="tok-variable">options</span><span class="tok-punctuation">;</span>
+  <span class="tok-keyword">return</span> <span class="tok-punctuation">{</span>
+    <span class="tok-variable">name</span><span class="tok-punctuation">,</span>
+    <span class="tok-variable">type</span><span class="tok-punctuation">:</span> <span class="tok-variable">dark</span> <span class="tok-keyword">?</span> <span class="tok-string">"dark"</span> <span class="tok-punctuation">:</span> <span class="tok-string">"light"</span><span class="tok-punctuation">,</span>
+    <span class="tok-variable">tokenColors</span><span class="tok-punctuation">:</span> <span class="tok-type">Object</span><span class="tok-punctuation">.</span><span class="tok-constant">entries</span><span class="tok-punctuation">(</span><span class="tok-variable">colors</span><span class="tok-punctuation">).</span><span class="tok-constant">map</span><span class="tok-punctuation">(([</span><span class="tok-variable">scope</span><span class="tok-punctuation">,</span> <span class="tok-variable">foreground</span><span class="tok-punctuation">])</span> <span class="tok-keyword">=&gt;</span> <span class="tok-punctuation">({</span>
+      <span class="tok-variable">scope</span><span class="tok-punctuation">:</span> <span class="tok-punctuation">[</span><span class="tok-variable">scope</span><span class="tok-punctuation">],</span>
+      <span class="tok-variable">settings</span><span class="tok-punctuation">:</span> <span class="tok-punctuation">{</span> <span class="tok-variable">foreground</span> <span class="tok-punctuation">}</span>
+    <span class="tok-punctuation">}))</span>
+  <span class="tok-punctuation">};</span>
+<span class="tok-punctuation">}</span>
+    </div>
+
+    <div class="code-block">
+      <span class="lang-label">Python</span><span class="tok-keyword">from</span> <span class="tok-variable">dataclasses</span> <span class="tok-keyword">import</span> <span class="tok-type">dataclass</span>
+<span class="tok-keyword">from</span> <span class="tok-variable">typing</span> <span class="tok-keyword">import</span> <span class="tok-type">Optional</span><span class="tok-punctuation">,</span> <span class="tok-type">List</span>
+
+<span class="tok-comment"># A simple color palette</span>
+<span class="tok-constant">PALETTE</span> <span class="tok-keyword">=</span> <span class="tok-punctuation">{</span>
+    <span class="tok-string">"background"</span><span class="tok-punctuation">:</span> <span class="tok-string">"#2a2a26"</span><span class="tok-punctuation">,</span>
+    <span class="tok-string">"foreground"</span><span class="tok-punctuation">:</span> <span class="tok-string">"#D0D0D2"</span><span class="tok-punctuation">,</span>
+    <span class="tok-string">"comment"</span><span class="tok-punctuation">:</span>   <span class="tok-string">"#515b62"</span><span class="tok-punctuation">,</span>
+<span class="tok-punctuation">}</span>
+
+<span class="tok-keyword">@dataclass</span>
+<span class="tok-keyword">class</span> <span class="tok-type">ThemeColor</span><span class="tok-punctuation">:</span>
+    <span class="tok-variable">name</span><span class="tok-punctuation">:</span> <span class="tok-primitive">str</span>
+    <span class="tok-variable">hex_value</span><span class="tok-punctuation">:</span> <span class="tok-primitive">str</span>
+    <span class="tok-variable">opacity</span><span class="tok-punctuation">:</span> <span class="tok-primitive">float</span> <span class="tok-keyword">=</span> <span class="tok-number">1.0</span>
+
+    <span class="tok-keyword">def</span> <span class="tok-constant">to_rgb</span><span class="tok-punctuation">(</span><span class="tok-variable">self</span><span class="tok-punctuation">)</span> <span class="tok-keyword">-&gt;</span> <span class="tok-type">tuple</span><span class="tok-punctuation">[</span><span class="tok-primitive">int</span><span class="tok-punctuation">,</span> <span class="tok-primitive">int</span><span class="tok-punctuation">,</span> <span class="tok-primitive">int</span><span class="tok-punctuation">]:</span>
+        <span class="tok-variable">h</span> <span class="tok-keyword">=</span> <span class="tok-variable">self</span><span class="tok-punctuation">.</span><span class="tok-variable">hex_value</span><span class="tok-punctuation">.</span><span class="tok-constant">lstrip</span><span class="tok-punctuation">(</span><span class="tok-string">"#"</span><span class="tok-punctuation">)</span>
+        <span class="tok-keyword">return</span> <span class="tok-constant">tuple</span><span class="tok-punctuation">(</span><span class="tok-constant">int</span><span class="tok-punctuation">(</span><span class="tok-variable">h</span><span class="tok-punctuation">[</span><span class="tok-variable">i</span><span class="tok-punctuation">:</span><span class="tok-variable">i</span><span class="tok-keyword">+</span><span class="tok-number">2</span><span class="tok-punctuation">],</span> <span class="tok-number">16</span><span class="tok-punctuation">)</span> <span class="tok-keyword">for</span> <span class="tok-variable">i</span> <span class="tok-keyword">in</span> <span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">,</span> <span class="tok-number">4</span><span class="tok-punctuation">))</span>
+
+<span class="tok-keyword">for</span> <span class="tok-variable">name</span><span class="tok-punctuation">,</span> <span class="tok-variable">value</span> <span class="tok-keyword">in</span> <span class="tok-constant">PALETTE</span><span class="tok-punctuation">.</span><span class="tok-constant">items</span><span class="tok-punctuation">():</span>
+    <span class="tok-constant">print</span><span class="tok-punctuation">(</span><span class="tok-variable">name</span><span class="tok-punctuation">,</span> <span class="tok-string">"="</span><span class="tok-punctuation">,</span> <span class="tok-variable">value</span><span class="tok-punctuation">)</span>
+    </div>
+
+    <div class="code-block">
+      <span class="lang-label">Rust</span><span class="tok-keyword">use</span> <span class="tok-variable">std</span><span class="tok-punctuation">::</span><span class="tok-variable">collections</span><span class="tok-punctuation">::</span><span class="tok-type">HashMap</span><span class="tok-punctuation">;</span>
+
+<span class="tok-comment">/// A color in the Skogen palette</span>
+<span class="tok-keyword">struct</span> <span class="tok-type">Color</span> <span class="tok-punctuation">{</span>
+    <span class="tok-variable">r</span><span class="tok-punctuation">:</span> <span class="tok-primitive">u8</span><span class="tok-punctuation">,</span>
+    <span class="tok-variable">g</span><span class="tok-punctuation">:</span> <span class="tok-primitive">u8</span><span class="tok-punctuation">,</span>
+    <span class="tok-variable">b</span><span class="tok-punctuation">:</span> <span class="tok-primitive">u8</span><span class="tok-punctuation">,</span>
+<span class="tok-punctuation">}</span>
+
+<span class="tok-keyword">impl</span> <span class="tok-type">Color</span> <span class="tok-punctuation">{</span>
+    <span class="tok-keyword">fn</span> <span class="tok-constant">from_hex</span><span class="tok-punctuation">(</span><span class="tok-variable">hex</span><span class="tok-punctuation">:</span> <span class="tok-keyword">&amp;</span><span class="tok-primitive">str</span><span class="tok-punctuation">)</span> <span class="tok-keyword">-&gt;</span> <span class="tok-type">Option</span><span class="tok-punctuation">&lt;</span><span class="tok-keyword">Self</span><span class="tok-punctuation">&gt;</span> <span class="tok-punctuation">{</span>
+        <span class="tok-keyword">let</span> <span class="tok-variable">hex</span> <span class="tok-keyword">=</span> <span class="tok-variable">hex</span><span class="tok-punctuation">.</span><span class="tok-constant">strip_prefix</span><span class="tok-punctuation">(</span><span class="tok-string">"#"</span><span class="tok-punctuation">)?;</span>
+        <span class="tok-keyword">match</span> <span class="tok-variable">hex</span><span class="tok-punctuation">.</span><span class="tok-constant">len</span><span class="tok-punctuation">()</span> <span class="tok-punctuation">{</span>
+            <span class="tok-number">6</span> <span class="tok-keyword">=&gt;</span> <span class="tok-type">Some</span><span class="tok-punctuation">(</span><span class="tok-type">Color</span> <span class="tok-punctuation">{</span>
+                <span class="tok-variable">r</span><span class="tok-punctuation">:</span> <span class="tok-primitive">u8</span><span class="tok-punctuation">::</span><span class="tok-constant">from_str_radix</span><span class="tok-punctuation">(&amp;</span><span class="tok-variable">hex</span><span class="tok-punctuation">[</span><span class="tok-number">0</span><span class="tok-keyword">..</span><span class="tok-number">2</span><span class="tok-punctuation">],</span> <span class="tok-number">16</span><span class="tok-punctuation">).</span><span class="tok-constant">ok</span><span class="tok-punctuation">()?,</span>
+                <span class="tok-variable">g</span><span class="tok-punctuation">:</span> <span class="tok-primitive">u8</span><span class="tok-punctuation">::</span><span class="tok-constant">from_str_radix</span><span class="tok-punctuation">(&amp;</span><span class="tok-variable">hex</span><span class="tok-punctuation">[</span><span class="tok-number">2</span><span class="tok-keyword">..</span><span class="tok-number">4</span><span class="tok-punctuation">],</span> <span class="tok-number">16</span><span class="tok-punctuation">).</span><span class="tok-constant">ok</span><span class="tok-punctuation">()?,</span>
+                <span class="tok-variable">b</span><span class="tok-punctuation">:</span> <span class="tok-primitive">u8</span><span class="tok-punctuation">::</span><span class="tok-constant">from_str_radix</span><span class="tok-punctuation">(&amp;</span><span class="tok-variable">hex</span><span class="tok-punctuation">[</span><span class="tok-number">4</span><span class="tok-keyword">..</span><span class="tok-number">6</span><span class="tok-punctuation">],</span> <span class="tok-number">16</span><span class="tok-punctuation">).</span><span class="tok-constant">ok</span><span class="tok-punctuation">()?,</span>
+            <span class="tok-punctuation">}),</span>
+            <span class="tok-keyword">_</span> <span class="tok-keyword">=&gt;</span> <span class="tok-type">None</span><span class="tok-punctuation">,</span>
+        <span class="tok-punctuation">}</span>
+    <span class="tok-punctuation">}</span>
+<span class="tok-punctuation">}</span>
+    </div>
+
+    <div class="code-block">
+      <span class="lang-label">CSS</span><span class="tok-comment">/* Editor layout */</span>
+<span class="tok-punctuation">.</span><span class="tok-variable">editor</span> <span class="tok-punctuation">{</span>
+  <span class="tok-constant">background</span><span class="tok-punctuation">:</span> <span class="tok-string">"#2a2a26"</span><span class="tok-punctuation">;</span>
+  <span class="tok-constant">color</span><span class="tok-punctuation">:</span> <span class="tok-string">"#D0D0D2"</span><span class="tok-punctuation">;</span>
+  <span class="tok-constant">font-size</span><span class="tok-punctuation">:</span> <span class="tok-number">14px</span><span class="tok-punctuation">;</span>
+  <span class="tok-constant">line-height</span><span class="tok-punctuation">:</span> <span class="tok-number">1.6</span><span class="tok-punctuation">;</span>
+  <span class="tok-constant">padding</span><span class="tok-punctuation">:</span> <span class="tok-number">1rem</span><span class="tok-punctuation">;</span>
+<span class="tok-punctuation">}</span>
+
+<span class="tok-punctuation">.</span><span class="tok-variable">sidebar</span> <span class="tok-punctuation">{</span>
+  <span class="tok-constant">border-right</span><span class="tok-punctuation">:</span> <span class="tok-number">1px</span> <span class="tok-keyword">solid</span> <span class="tok-string">"#515b62"</span><span class="tok-punctuation">;</span>
+  <span class="tok-constant">width</span><span class="tok-punctuation">:</span> <span class="tok-number">200px</span><span class="tok-punctuation">;</span>
+<span class="tok-punctuation">}</span>
+    </div>
+
+    <div class="code-block">
+      <span class="lang-label">Markdown</span><span class="tok-punctuation">#</span> <span class="tok-constant">Skogen Theme</span>
+
+<span class="tok-punctuation">-</span> <span class="tok-constant">Dark</span> <span class="tok-constant">background</span><span class="tok-punctuation">:</span> <span class="tok-string">`#2a2a26`</span>
+<span class="tok-punctuation">-</span> <span class="tok-constant">Forest</span> <span class="tok-constant">green</span> <span class="tok-constant">accents</span>
+<span class="tok-punctuation">-</span> <span class="tok-constant">Warm</span> <span class="tok-constant">orange</span> <span class="tok-constant">keywords</span>
+
+<span class="tok-punctuation">---</span>
+
+<span class="tok-punctuation">&gt;</span> <span class="tok-comment">A theme inspired by the Nordic forest.</span>
+    </div>
+  </section>
+
+  <section>
+    <h2>Editor UI Mockup</h2>
+    <div class="ui-mockup">
+      <div class="ui-titlebar">
+        <div class="ui-dot ui-dot-close"></div>
+        <div class="ui-dot ui-dot-min"></div>
+        <div class="ui-dot ui-dot-max"></div>
+        <span class="ui-titlebar-text">theme.ts — skogen-theme</span>
+      </div>
+      <div class="ui-body">
+        <div class="ui-sidebar">
+          <div class="ui-sidebar-heading">Explorer</div>
+          <div class="ui-sidebar-item active">theme.ts</div>
+          <div class="ui-sidebar-item">colors.json</div>
+          <div class="ui-sidebar-item">palette.conf</div>
+          <div class="ui-sidebar-item">README.md</div>
+          <div class="ui-sidebar-heading">Search</div>
+          <div class="ui-sidebar-item">Find Results</div>
+        </div>
+        <div class="ui-editor">
+          <span class="tok-keyword">import</span> <span class="tok-punctuation">{</span> <span class="tok-type">Theme</span> <span class="tok-punctuation">}</span> <span class="tok-keyword">from</span> <span class="tok-string">"./types"</span><span class="tok-punctuation">;</span><br><br>
+          <span class="tok-keyword">const</span> <span class="tok-variable">theme</span><span class="tok-punctuation">:</span> <span class="tok-type">Theme</span> <span class="tok-keyword">=</span> <span class="tok-punctuation">{</span><br>
+          &nbsp;&nbsp;<span class="tok-variable">name</span><span class="tok-punctuation">:</span> <span class="tok-string">"skogen"</span><span class="tok-punctuation">,</span><br>
+          &nbsp;&nbsp;<span class="tok-variable">type</span><span class="tok-punctuation">:</span> <span class="tok-string">"dark"</span><span class="tok-punctuation">,</span><br>
+          &nbsp;&nbsp;<span class="tok-variable">colors</span><span class="tok-punctuation">:</span> <span class="tok-punctuation">{</span><br>
+          &nbsp;&nbsp;&nbsp;&nbsp;<span class="tok-variable">bg</span><span class="tok-punctuation">:</span> <span class="tok-string">"#2a2a26"</span><span class="tok-punctuation">,</span><br>
+          &nbsp;&nbsp;&nbsp;&nbsp;<span class="tok-variable">fg</span><span class="tok-punctuation">:</span> <span class="tok-string">"#D0D0D2"</span><span class="tok-punctuation">,</span><br>
+          &nbsp;&nbsp;<span class="tok-punctuation">}</span><br>
+          <span class="tok-punctuation">};</span>
+        </div>
+      </div>
+      <div class="ui-statusbar">
+        <span>main</span>
+        <span>Ln 5, Col 18 &nbsp; UTF-8 &nbsp; TypeScript</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Terminal Mockup</h2>
+    <div class="terminal">
+      <div class="ui-titlebar">
+        <div class="ui-dot ui-dot-close"></div>
+        <div class="ui-dot ui-dot-min"></div>
+        <div class="ui-dot ui-dot-max"></div>
+        <span class="ui-titlebar-text">zsh — 120×36</span>
+      </div>
+      <div class="terminal-body">
+        <div class="terminal-line"><span class="terminal-prompt-user">luke@forest</span> <span class="terminal-prompt-dir">~/projects/skogen</span> <span class="terminal-prompt-env">3.12.4</span> <span class="terminal-prompt-git">main</span></div>
+        <div class="terminal-line"><span class="terminal-output">$ mise ls --local --no-header</span></div>
+        <div class="terminal-line"><span class="terminal-output">python 3.12.4</span></div>
+        <div class="terminal-line"><span class="terminal-prompt-user">luke@forest</span> <span class="terminal-prompt-dir">~/projects/skogen</span> <span class="terminal-prompt-env">3.12.4</span> <span class="terminal-prompt-git">main</span></div>
+        <div class="terminal-line"><span class="terminal-output">$ cat themes/skogen.conf | head -5</span></div>
+        <div class="terminal-line"><span class="tok-comment">## name: Skogen</span></div>
+        <div class="terminal-line"><span class="tok-comment">## author: Luke Hansford</span></div>
+        <div class="terminal-line"><span class="tok-comment">## blurb: A dark theme inspired by the forest</span></div>
+        <div class="terminal-line"></div>
+        <div class="terminal-line"><span class="terminal-prompt-user">luke@forest</span> <span class="terminal-prompt-dir">~/projects/skogen</span> <span class="terminal-prompt-env">3.12.4</span> <span class="terminal-prompt-git">main</span><span class="terminal-cursor"> </span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Text Samples</h2>
+
+    <h3>Headings</h3>
+    <h1>H1 — The quick brown fox</h1>
+    <h2>H2 — Jumps over the lazy dog</h2>
+    <h3>H3 — Pack my box with five dozen liquor jugs</h3>
+
+    <h3>Inline elements</h3>
+    <p>Normal text with <code>inline code</code> and a <a href="#">hyperlink</a>. Numbers like <code>42</code> and <code>3.14</code> in context.</p>
+
+    <h3>Contrast check</h3>
+    <p style="color:var(--comment)">Comment text — can you read this clearly?</p>
+    <p style="color:var(--string)">String color on dark background</p>
+    <p style="color:var(--keyword)">Keyword / orange text</p>
+    <p style="color:var(--type)">Type / yellow text</p>
+    <p style="color:var(--primitive)">Primitive / bright orange text</p>
+    <p style="color:var(--variable)">Variable / green text</p>
+    <p style="color:var(--number)">Number / red text</p>
+  </section>
+
+</body>
+</html>
