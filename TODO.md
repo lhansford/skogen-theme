@@ -104,14 +104,9 @@
 - [ ] `color13` (bright magenta) — uses the `#fd28ff` placeholder
 - [ ] `color10` (bright green, `#4E683E`) is darker than `color2` (`#7D9863`); swap them
 
-### Unset Keys
+### Placeholder Roles (kitty and Ghostty)
 
-- [ ] `active_border_color`
-- [ ] `inactive_border_color`
-- [ ] `bell_border_color`
-- [ ] All tab bar colours (6 keys)
-- [ ] All mark colours (6 keys)
-- [ ] OS titlebar colours (wayland/macos)
+- [ ] Choose a palette color for each role set to `placeholder` in `src/skogen/palette.gleam` (shown in magenta in the demo "UI roles" grid)
 
 ---
 

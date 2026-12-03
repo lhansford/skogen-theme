@@ -54,6 +54,9 @@ pub const white = "#dddddd"
 // TODO: CLANKER-COMMENT: Kitty default value, not chosen for Skogen yet.
 pub const bright_white = "#ffffff"
 
+// TODO: CLANKER-COMMENT: Deliberately wrong color for roles that have no chosen palette color yet.
+pub const placeholder = "#ff00ff"
+
 pub const roles =
   Roles(
     bg: background,
@@ -73,6 +76,32 @@ pub const roles =
     cursor_text: light_grey,
     url: orange,
     badge: bright_orange,
+    bold: placeholder,
+    split_divider: placeholder,
+    unfocused_split_fill: placeholder,
+    search_match_bg: placeholder,
+    search_match_fg: placeholder,
+    search_selected_bg: placeholder,
+    search_selected_fg: placeholder,
+    titlebar_bg: placeholder,
+    titlebar_fg: placeholder,
+    border_active: placeholder,
+    border_inactive: placeholder,
+    border_bell: placeholder,
+    tab_active_bg: placeholder,
+    tab_active_fg: placeholder,
+    tab_inactive_bg: placeholder,
+    tab_inactive_fg: placeholder,
+    tab_bar_bg: placeholder,
+    tab_bar_margin: placeholder,
+    mark1_bg: placeholder,
+    mark1_fg: placeholder,
+    mark2_bg: placeholder,
+    mark2_fg: placeholder,
+    mark3_bg: placeholder,
+    mark3_fg: placeholder,
+    visual_bell: placeholder,
+    cursor_trail: placeholder,
   )
 
 pub const ansi =

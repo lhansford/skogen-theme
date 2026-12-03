@@ -1,10 +1,10 @@
 # Skogen Theme
 
-A dark color theme for VS Code, kitty, and zsh (oh-my-zsh), built from one palette.
+A dark color theme for VS Code, kitty, Ghostty, and zsh (oh-my-zsh), built from one palette.
 
 ## Single source of truth
 
-`src/skogen/palette.gleam` holds every hex value. `src/skogen.gleam` maps those colors to VS Code scopes, kitty keys, and demo CSS variables, then writes the generated files. `mise run build` (`gleam run`, JavaScript target) regenerates them all.
+`src/skogen/palette.gleam` holds every hex value. `src/skogen.gleam` maps those colors to VS Code scopes, kitty keys, Ghostty keys, and demo CSS variables, then writes the generated files. `mise run build` (`gleam run`, JavaScript target) regenerates them all.
 
 | File | Kind |
 |------|------|
@@ -13,12 +13,13 @@ A dark color theme for VS Code, kitty, and zsh (oh-my-zsh), built from one palet
 | `src/skogen.gleam` | source: scope → role map, output writers |
 | `src/skogen/ffi.mjs` | source: Shiki call, JSON pretty-print |
 | `demo/template.html`, `demo/styles.css`, `demo/samples/*` | source |
-| `themes/skogen-color-theme.json` | generated |
-| `themes/skogen.conf` | generated |
+| `themes/vscode/skogen-color-theme.json` | generated |
+| `themes/kitty/skogen.conf` | generated |
+| `themes/ghostty/Skogen` | generated |
 | `demo/palette.css`, `demo/index.html` | generated |
 | `themes/skogen.zsh-theme` | hand-written |
 
-Change a color or a scope in the source, then run `mise run build`. Generated files are committed because VS Code and kitty read them directly; a hand edit to one is lost on the next build.
+Change a color or a scope in the source, then run `mise run build`. Each tool's theme lives in `themes/<tool>/`. A role with no chosen color uses `palette.placeholder` (magenta). Generated files are committed because VS Code, kitty, and Ghostty read them directly; a hand edit to one is lost on the next build.
 
 The zsh theme uses named ANSI colors (`black`, `blue`, `red`, `green`, `yellow`), so it takes its colors from the kitty palette.
 

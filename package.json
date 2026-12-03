@@ -1,7 +1,7 @@
 {
   "name": "skogen",
   "displayName": "Skogen",
-  "description": "",
+  "description": "A dark color theme for VS Code, kitty, Ghostty, and zsh.",
   "version": "0.0.1",
   "engines": {
     "vscode": "^1.59.0"
@@ -14,7 +14,7 @@
       {
         "label": "Skogen",
         "uiTheme": "vs-dark",
-        "path": "./themes/skogen-color-theme.json"
+        "path": "./themes/vscode/skogen-color-theme.json"
       }
     ]
   },

@@ -18,8 +18,9 @@ pub fn main() -> Nil {
   let roles = palette.roles
   let ansi = palette.ansi
   let theme = vscode_theme(roles) |> json.to_string |> pretty_json
-  write_file("themes/skogen-color-theme.json", theme)
-  write_file("themes/skogen.conf", kitty(roles, ansi))
+  write_file("themes/vscode/skogen-color-theme.json", theme)
+  write_file("themes/kitty/skogen.conf", kitty(roles, ansi))
+  write_file("themes/ghostty/Skogen", ghostty(roles, ansi))
   write_file("demo/palette.css", css(roles, ansi))
 
   let assert Ok(template) = simplifile.read("demo/template.html")
@@ -29,7 +30,8 @@ pub fn main() -> Nil {
     "<!DOCTYPE html>",
     "<!DOCTYPE html>\n<!-- " <> generated_note <> " -->",
   )
-  |> string.replace("<!-- swatches -->", role_swatches(roles))
+  |> string.replace("<!-- swatches -->", swatches(syntax_roles(roles)))
+  |> string.replace("<!-- ui-swatches -->", swatches(ui_roles(roles)))
   |> string.replace("<!-- ansi-swatches -->", ansi_swatches(ansi))
   |> string.replace("<!-- code-blocks -->", code_blocks)
   |> write_file("demo/index.html", _)
@@ -213,6 +215,25 @@ fn kitty(r: Roles, a: Ansi) -> String {
     #("cursor", r.cursor),
     #("cursor_text_color", r.cursor_text),
     #("url_color", r.url),
+    #("cursor_trail_color", r.cursor_trail),
+    #("visual_bell_color", r.visual_bell),
+    #("active_border_color", r.border_active),
+    #("inactive_border_color", r.border_inactive),
+    #("bell_border_color", r.border_bell),
+    #("wayland_titlebar_color", r.titlebar_bg),
+    #("macos_titlebar_color", r.titlebar_bg),
+    #("active_tab_foreground", r.tab_active_fg),
+    #("active_tab_background", r.tab_active_bg),
+    #("inactive_tab_foreground", r.tab_inactive_fg),
+    #("inactive_tab_background", r.tab_inactive_bg),
+    #("tab_bar_background", r.tab_bar_bg),
+    #("tab_bar_margin_color", r.tab_bar_margin),
+    #("mark1_foreground", r.mark1_fg),
+    #("mark1_background", r.mark1_bg),
+    #("mark2_foreground", r.mark2_fg),
+    #("mark2_background", r.mark2_bg),
+    #("mark3_foreground", r.mark3_fg),
+    #("mark3_background", r.mark3_bg),
   ]
   let colors = ansi_pairs(a, fn(slot) { "color" <> int.to_string(slot.index) })
   let lines =
@@ -228,6 +249,37 @@ fn kitty(r: Roles, a: Ansi) -> String {
     "",
     ..lines
   ]
+  |> string.join("\n")
+  <> "\n"
+}
+
+fn ghostty(r: Roles, a: Ansi) -> String {
+  let settings = [
+    #("background", r.bg),
+    #("foreground", r.fg),
+    #("selection-background", r.selection_bg),
+    #("selection-foreground", r.selection_fg),
+    #("cursor-color", r.cursor),
+    #("cursor-text", r.cursor_text),
+    #("bold-color", r.bold),
+    #("split-divider-color", r.split_divider),
+    #("unfocused-split-fill", r.unfocused_split_fill),
+    #("search-background", r.search_match_bg),
+    #("search-foreground", r.search_match_fg),
+    #("search-selected-background", r.search_selected_bg),
+    #("search-selected-foreground", r.search_selected_fg),
+    #("window-titlebar-background", r.titlebar_bg),
+    #("window-titlebar-foreground", r.titlebar_fg),
+  ]
+  let colors =
+    list.map(ansi_slots(a), fn(slot) {
+      #("palette", int.to_string(slot.index) <> "=" <> slot.value)
+    })
+  let lines =
+    list.map(list.append(settings, colors), fn(pair) {
+      pair.0 <> " = " <> pair.1
+    })
+  ["# " <> generated_note, "", ..lines]
   |> string.join("\n")
   <> "\n"
 }
@@ -263,25 +315,66 @@ fn css(r: Roles, a: Ansi) -> String {
   <> "\n"
 }
 
-fn role_swatches(r: Roles) -> String {
+fn syntax_roles(r: Roles) -> List(#(String, String)) {
   [
-    #("Background", "bg", r.bg),
-    #("Foreground", "fg", r.fg),
-    #("Comment", "comment", r.comment),
-    #("Constant", "constant", r.constant),
-    #("String", "string", r.string),
-    #("Variable", "variable", r.variable),
-    #("Keyword", "keyword", r.keyword),
-    #("Primitive", "primitive", r.primitive),
-    #("Type", "type", r.type_),
-    #("Number", "number", r.number),
+    #("Background", r.bg),
+    #("Foreground", r.fg),
+    #("Comment", r.comment),
+    #("Constant", r.constant),
+    #("String", r.string),
+    #("Variable", r.variable),
+    #("Keyword", r.keyword),
+    #("Primitive", r.primitive),
+    #("Type", r.type_),
+    #("Number", r.number),
   ]
+}
+
+fn ui_roles(r: Roles) -> List(#(String, String)) {
+  [
+    #("Selection background", r.selection_bg),
+    #("Selection foreground", r.selection_fg),
+    #("Cursor", r.cursor),
+    #("Cursor text", r.cursor_text),
+    #("Cursor trail", r.cursor_trail),
+    #("URL", r.url),
+    #("Badge", r.badge),
+    #("Bold", r.bold),
+    #("Split divider", r.split_divider),
+    #("Unfocused split fill", r.unfocused_split_fill),
+    #("Search match background", r.search_match_bg),
+    #("Search match foreground", r.search_match_fg),
+    #("Search selected background", r.search_selected_bg),
+    #("Search selected foreground", r.search_selected_fg),
+    #("Titlebar background", r.titlebar_bg),
+    #("Titlebar foreground", r.titlebar_fg),
+    #("Border active", r.border_active),
+    #("Border inactive", r.border_inactive),
+    #("Border bell", r.border_bell),
+    #("Visual bell", r.visual_bell),
+    #("Tab active background", r.tab_active_bg),
+    #("Tab active foreground", r.tab_active_fg),
+    #("Tab inactive background", r.tab_inactive_bg),
+    #("Tab inactive foreground", r.tab_inactive_fg),
+    #("Tab bar background", r.tab_bar_bg),
+    #("Tab bar margin", r.tab_bar_margin),
+    #("Mark 1 background", r.mark1_bg),
+    #("Mark 1 foreground", r.mark1_fg),
+    #("Mark 2 background", r.mark2_bg),
+    #("Mark 2 foreground", r.mark2_fg),
+    #("Mark 3 background", r.mark3_bg),
+    #("Mark 3 foreground", r.mark3_fg),
+  ]
+}
+
+fn swatches(roles: List(#(String, String))) -> String {
+  roles
   |> list.map(fn(swatch) {
-    let #(label, name, hex) = swatch
+    let #(label, hex) = swatch
     "      <div class=\"swatch\">\n"
-    <> "        <div class=\"swatch-color\" style=\"background:var(--"
-    <> name
-    <> ")\"></div>\n"
+    <> "        <div class=\"swatch-color\" style=\"background:"
+    <> hex
+    <> "\"></div>\n"
     <> "        <div class=\"swatch-info\"><span class=\"swatch-name\">"
     <> label
     <> "</span><span class=\"swatch-hex\">"
