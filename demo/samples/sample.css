@@ -1,0 +1,22 @@
+/* TODO: CLANKER-COMMENT: Sample comment that shows the comment colour. */
+:root {
+  --bg: #2a2a26;
+}
+
+.editor {
+  background: var(--bg);
+  color: #d0d0d2;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.sidebar:hover > a {
+  border-right: 1px solid #515b62;
+  width: calc(100% - 200px);
+}
+
+@media (max-width: 600px) {
+  .sidebar {
+    display: none !important;
+  }
+}

@@ -1,51 +1,38 @@
 # Skogen Theme
 
-A dark color theme distributed as three independent targets from a single repo:
+A dark color theme for VS Code, kitty, and zsh (oh-my-zsh), built from one palette.
 
-| Target | File | Format |
-|--------|------|--------|
-| VS Code extension | `themes/skogen-color-theme.json` | VS Code theme JSON (TextMate scopes) |
-| Kitty terminal | `themes/skogen.conf` | Kitty color config (`vim:ft=kitty`) |
-| Zsh (oh-my-zsh) | `themes/skogen.zsh-theme` | Zsh prompt script |
+## Single source of truth
 
-There is no build step — each file is consumed directly by its target application.
+`src/skogen/palette.gleam` holds every hex value. `src/skogen.gleam` maps those colors to VS Code scopes, kitty keys, and demo CSS variables, then writes the generated files. `mise run build` (`gleam run`, JavaScript target) regenerates them all.
 
-## Color Palette
+| File | Kind |
+|------|------|
+| `src/skogen/palette.gleam` | source: hex constants, `roles`, `ansi` |
+| `src/skogen/types.gleam` | source: `Roles` and `Ansi` record types |
+| `src/skogen.gleam` | source: scope → role map, output writers |
+| `src/skogen/ffi.mjs` | source: Shiki call, JSON pretty-print |
+| `demo/template.html`, `demo/styles.css`, `demo/samples/*` | source |
+| `themes/skogen-color-theme.json` | generated |
+| `themes/skogen.conf` | generated |
+| `demo/palette.css`, `demo/index.html` | generated |
+| `themes/skogen.zsh-theme` | hand-written |
 
-Colors are not centralized; they are manually synced across the three files. Key colors used throughout:
+Change a color or a scope in the source, then run `mise run build`. Generated files are committed because VS Code and kitty read them directly; a hand edit to one is lost on the next build.
 
-- **Background**: `#2a2a26`
-- **Foreground / punctuation**: `#D0D0D2`
-- **Green (strings, cursor)**: `#4E683E` / `#7D9863`
-- **Orange (keywords, URL)**: `#D0883E` / `#FF8445`
-- **Yellow (types, selection bg)**: `#FFF7D0`
-- **Red (numbers, ANSI red)**: `#ff7a7a` / `#E25E3E`
-- **Comment**: `#515b62`
+The zsh theme uses named ANSI colors (`black`, `blue`, `red`, `green`, `yellow`), so it takes its colors from the kitty palette.
 
-When adding or changing a color, update it in all three target files to keep them consistent.
+## Checking a change
 
-## VS Code Theme (`themes/skogen-color-theme.json`)
+- `mise run demo` opens `demo/index.html`. Shiki renders `demo/samples/*` with VS Code's own grammars and the generated theme, so the code blocks show the real token colors.
+- In VS Code, F5 opens an Extension Development Host with the theme. **Developer: Inspect Editor Tokens and Scopes** shows the scope of any token.
+- `scripts/test_colors.sh` prints the ANSI 16-color grid in the current terminal.
 
-- Base theme is `vs-dark` (set in `package.json` → `contributes.themes[].uiTheme`).
-- Token colors use TextMate scopes. Test scope assignments with **Developer: Inspect Editor Tokens and Scopes** (`Ctrl+Shift+P`).
-- Hot-reload: pressing F5 opens an Extension Development Host; edits to the theme JSON apply automatically.
+## Zsh theme
 
-## Zsh Theme (`themes/skogen.zsh-theme`)
-
-- Designed for **oh-my-zsh** — install by copying/symlinking into `$ZSH_CUSTOM/themes/`.
-- Requires a **Powerline-patched font** (the `SEGMENT_SEPARATOR` uses ``).
-- `prompt_env` reads the local runtime version via `mise ls --local --no-header` and displays it in the prompt segment.
-- Adapted from oh-my-zsh's `fino` theme and Cobalt2.
-
-## Testing
-
-- `scripts/test_colors.sh` — prints ANSI 16-color grid to terminal for visual verification. Not automated.
-- No automated test suite exists.
+- Needs oh-my-zsh (`parse_git_dirty`) and a Powerline-patched font (the `` segment separator).
+- `prompt_env` shows the local runtime version from `mise ls --local --no-header`.
 
 ## Publishing (VS Code)
 
-Package with `vsce` (VS Code Extension Manager):
-```
-npx @vscode/vsce package
-```
-The `.vscodeignore` file excludes `.vscode/`, `.vscode-test/`, `.gitignore`, and `vsc-extension-quickstart.md` from the packaged `.vsix`.
+`npx @vscode/vsce package` builds the `.vsix`. `.vscodeignore` is an allowlist: add a `!path` line for each new file the `.vsix` needs.

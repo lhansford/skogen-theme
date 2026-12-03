@@ -1,0 +1,9 @@
+[tools]
+gleam = "latest"
+
+[tasks.build]
+description = "Generate the themes and the demo from src/skogen/palette.gleam"
+run = "gleam run"
+
+[tasks.demo]
+run = "open ./demo/index.html"

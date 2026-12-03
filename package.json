@@ -17,5 +17,8 @@
         "path": "./themes/skogen-color-theme.json"
       }
     ]
+  },
+  "devDependencies": {
+    "shiki": "^4.6.0"
   }
 }

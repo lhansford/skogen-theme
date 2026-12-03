@@ -1,6 +1,18 @@
 # Skogen theme
 
+A dark color theme for VS Code, kitty, and zsh.
+
+## Install
+
+- **VS Code**: run `npx @vscode/vsce package`, then `code --install-extension skogen-0.0.1.vsix`. Pick "Skogen" in **Preferences: Color Theme**.
+- **Kitty**: add `include /path/to/skogen-theme/themes/skogen.conf` to `~/.config/kitty/kitty.conf`.
+- **Zsh (oh-my-zsh)**: run `ln -s /path/to/skogen-theme/themes/skogen.zsh-theme "$ZSH_CUSTOM/themes/"`, then set `ZSH_THEME="skogen"` in `~/.zshrc`. Needs a Powerline-patched font.
+
 ## Development
 
-- Open theme project
-- Click "Run & Debug"
+Needs [mise](https://mise.jdx.dev) and Node.
+
+1. Run `mise install && npm install`
+2. Edit colors in `src/skogen/palette.gleam`
+3. Run `mise run build` to regenerate the themes and the demo
+4. Run `mise run demo` to check the result, or press F5 in VS Code for a live editor

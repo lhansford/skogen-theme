@@ -1,0 +1,11 @@
+# TODO: CLANKER-COMMENT: Sample comment that shows the comment colour.
+name: skogen
+released: 2026-12-03
+dark: true
+retries: 3
+colors:
+  bg: "#2a2a26"
+  fg: '#d0d0d2'
+tags:
+  - theme
+  - dark

@@ -1,22 +1,5 @@
 # skogen.zsh-theme
 
-# TODO: Need to add some docs up here
-
-# You can set your computer name in the ~/.box-name file if you want.
-
-# Adapted from https://github.com/ohmyzsh/ohmyzsh/blob/master/themes/fino.zsh-theme
-
-#
-# Cobalt2 Theme - https://github.com/wesbos/Cobalt2-iterm
-#
-# # README
-#
-# In order for this theme to render correctly, you will need a
-# [Powerline-patched font](https://gist.github.com/1595572).
-##
-### Segment drawing
-# A few utility functions to make it easy and re-usable to draw segmented prompts
-
 CURRENT_BG='NONE'
 SEGMENT_SEPARATOR=''
 
@@ -31,8 +14,6 @@ function prompt_segment() {
     echo -n " %{$bg%F{$CURRENT_BG}%}$SEGMENT_SEPARATOR%{$fg%} "
   else
     echo -n "%{$bg%}%{$fg%} "
-    # echo $(pwd | sed -e "s,^$HOME,~," | sed "s@\(.\)[^/]*/@\1/@g")
-    # echo $(pwd | sed -e "s,^$HOME,~,")
   fi
   CURRENT_BG=$1
   [[ -n $3 ]] && echo -n $3
@@ -95,10 +76,3 @@ function build_prompt() {
 }
 
 PROMPT='$(build_prompt)%{$reset_color%} '
-
-ZSH_THEME_GIT_PROMPT_PREFIX=" %{$reset_color%} "
-ZSH_THEME_GIT_PROMPT_SUFFIX="%{$reset_color%}"
-
-ZSH_THEME_RUBY_PROMPT_PREFIX=" ${FG[239]}using${FG[243]} ‹"
-ZSH_THEME_RUBY_PROMPT_SUFFIX="›%{$reset_color%}"
-

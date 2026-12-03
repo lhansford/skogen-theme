@@ -1,8 +1,11 @@
 # Skogen Theme TODO
 
-## VS Code Theme — `skogen-color-theme.json`
+## VS Code Theme — `src/skogen.gleam`
 
 ### UI Colours (only 4 of ~80+ defined)
+
+- [ ] Simplify this list to about 12 base surfaces (`foreground`, `focusBorder`, activity bar, side bar, panel, status bar, title bar, tabs, `editorGroupHeader.tabsBackground`, widget, input); leave the rest to `vs-dark`
+- [ ] Add the 16 `terminal.ansi*` colours from `palette.ansi`
 
 #### Activity Bar
 - [ ] `activityBar.background`
@@ -80,24 +83,28 @@
 - [ ] `meta.tag` — HTML/XML tags
 - [ ] `support.class` — built-in classes
 
-### Potential Bug
+### Token Rule Cleanup
 
-- [ ] `editor.foreground` is `#f200fa` (hot pink/magenta) — this is the default text colour for all code. Likely should be `#D0D0D2`.
+- [ ] Change TSX/TS-specific scopes (`entity.name.tag.tsx`, `support.class.error.ts`, `meta.enum.declaration.ts`) to their generic parents
+- [ ] Remove `text.html.markdown` (makes all Markdown body text grey)
+- [ ] Optional: strings (`#4E683E` on `#2a2a26`) have about 2.3:1 contrast; brighten if not intentional
 
 ---
 
-## Kitty Theme — `skogen.conf`
+## Kitty Theme — `src/skogen/palette.gleam` (`ansi`), `src/skogen.gleam` (`kitty`)
 
-### Missing 16-Colour Palette (commented out / using defaults)
+### 16-Colour Palette Placeholders
 
 - [ ] `color0` (black) — currently default `#000000`
 - [ ] `color8` (bright black) — currently default `#767676`
-- [ ] `color6` (cyan) — unset
-- [ ] `color14` (bright cyan) — unset
+- [ ] `color6` (cyan) — placeholder `#3f8a82` (random pick)
+- [ ] `color14` (bright cyan) — placeholder `#7cc4b8` (random pick)
 - [ ] `color7` (white) — currently default `#dddddd`
 - [ ] `color15` (bright white) — currently default `#ffffff`
+- [ ] `color13` (bright magenta) — uses the `#fd28ff` placeholder
+- [ ] `color10` (bright green, `#4E683E`) is darker than `color2` (`#7D9863`); swap them
 
-### Other Commented-Out Sections
+### Unset Keys
 
 - [ ] `active_border_color`
 - [ ] `inactive_border_color`
@@ -110,4 +117,13 @@
 
 ## ZSH Theme — `skogen.zsh-theme`
 
-- [ ] Uses named terminal colours (black, red, green, yellow, blue) instead of hex values from the Skogen palette. Should be updated to reference the Skogen palette intentionally.
+- [ ] `prompt_git`: change `if $(git rev-parse …)` to `if git rev-parse --is-inside-work-tree &>/dev/null`
+- [ ] `prompt_env`: make `version` and `version_array` `local`
+- [ ] `prompt_env`: add `(( $+commands[mise] )) || return` so prompts do not print "command not found" without mise
+
+---
+
+## Repo
+
+- [ ] `package.json`: add `publisher` (`vsce package` fails without it), `repository`, `license`, `description`
+- [ ] Add a `LICENSE` file

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skogen Theme Demo</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <h1>Skogen Theme</h1>
+  <p>A dark theme inspired by the forest floor. Try selecting this text to see the selection colors.</p>
+
+  <section>
+    <h2>Color Palette</h2>
+    <div class="palette">
+<!-- swatches -->
+    </div>
+
+    <h3>ANSI 16 Colors</h3>
+    <div class="ansi-palette">
+<!-- ansi-swatches -->
+    </div>
+  </section>
+
+  <section>
+    <h2>Syntax Highlighting</h2>
+<!-- code-blocks -->
+  </section>
+
+  <section>
+    <h2>Editor UI Mockup</h2>
+    <div class="ui-mockup">
+      <div class="ui-titlebar">
+        <div class="ui-dot ui-dot-close"></div>
+        <div class="ui-dot ui-dot-min"></div>
+        <div class="ui-dot ui-dot-max"></div>
+        <span class="ui-titlebar-text">theme.ts — skogen-theme</span>
+      </div>
+      <div class="ui-body">
+        <div class="ui-sidebar">
+          <div class="ui-sidebar-heading">Explorer</div>
+          <div class="ui-sidebar-item active">theme.ts</div>
+          <div class="ui-sidebar-item">colors.json</div>
+          <div class="ui-sidebar-item">palette.conf</div>
+          <div class="ui-sidebar-item">README.md</div>
+          <div class="ui-sidebar-heading">Search</div>
+          <div class="ui-sidebar-item">Find Results</div>
+        </div>
+        <div class="ui-editor">
+          <span class="tok-keyword">import</span> <span class="tok-punctuation">{</span> <span class="tok-type">Theme</span> <span class="tok-punctuation">}</span> <span class="tok-keyword">from</span> <span class="tok-string">"./types"</span><span class="tok-punctuation">;</span><br><br>
+          <span class="tok-keyword">const</span> <span class="tok-variable">theme</span><span class="tok-punctuation">:</span> <span class="tok-type">Theme</span> <span class="tok-keyword">=</span> <span class="tok-punctuation">{</span><br>
+          &nbsp;&nbsp;<span class="tok-variable">name</span><span class="tok-punctuation">:</span> <span class="tok-string">"skogen"</span><span class="tok-punctuation">,</span><br>
+          &nbsp;&nbsp;<span class="tok-variable">type</span><span class="tok-punctuation">:</span> <span class="tok-string">"dark"</span><span class="tok-punctuation">,</span><br>
+          &nbsp;&nbsp;<span class="tok-variable">colors</span><span class="tok-punctuation">:</span> <span class="tok-punctuation">{</span><br>
+          &nbsp;&nbsp;&nbsp;&nbsp;<span class="tok-variable">bg</span><span class="tok-punctuation">:</span> <span class="tok-string">"#2a2a26"</span><span class="tok-punctuation">,</span><br>
+          &nbsp;&nbsp;&nbsp;&nbsp;<span class="tok-variable">fg</span><span class="tok-punctuation">:</span> <span class="tok-string">"#D0D0D2"</span><span class="tok-punctuation">,</span><br>
+          &nbsp;&nbsp;<span class="tok-punctuation">}</span><br>
+          <span class="tok-punctuation">};</span>
+        </div>
+      </div>
+      <div class="ui-statusbar">
+        <span>main</span>
+        <span>Ln 5, Col 18 &nbsp; UTF-8 &nbsp; TypeScript</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Terminal Mockup</h2>
+    <div class="terminal">
+      <div class="ui-titlebar">
+        <div class="ui-dot ui-dot-close"></div>
+        <div class="ui-dot ui-dot-min"></div>
+        <div class="ui-dot ui-dot-max"></div>
+        <span class="ui-titlebar-text">zsh — 120×36</span>
+      </div>
+      <div class="terminal-body">
+        <div class="terminal-line"><span class="seg seg-context"> luke@forest </span><span class="sep" style="--from:var(--ansi-black);--to:var(--ansi-blue)"></span><span class="seg seg-dir"> ~/projects/skogen </span><span class="sep" style="--from:var(--ansi-blue);--to:var(--ansi-red)"></span><span class="seg seg-env"> 3.12.4 </span><span class="sep" style="--from:var(--ansi-red);--to:var(--ansi-green)"></span><span class="seg seg-git"> main </span><span class="sep" style="--from:var(--ansi-green);--to:var(--bg)"></span> mise ls --local --no-header</div>
+        <div class="terminal-line">python  3.12.4  ~/projects/skogen/mise.toml  3.12.4</div>
+        <div class="terminal-line"><span class="seg seg-context"> luke@forest </span><span class="sep" style="--from:var(--ansi-black);--to:var(--ansi-blue)"></span><span class="seg seg-dir"> ~/projects/skogen </span><span class="sep" style="--from:var(--ansi-blue);--to:var(--ansi-red)"></span><span class="seg seg-env"> 3.12.4 </span><span class="sep" style="--from:var(--ansi-red);--to:var(--ansi-green)"></span><span class="seg seg-git"> main </span><span class="sep" style="--from:var(--ansi-green);--to:var(--bg)"></span> touch notes.md</div>
+        <div class="terminal-line"><span class="seg seg-context"> luke@forest </span><span class="sep" style="--from:var(--ansi-black);--to:var(--ansi-blue)"></span><span class="seg seg-dir"> ~/projects/skogen </span><span class="sep" style="--from:var(--ansi-blue);--to:var(--ansi-red)"></span><span class="seg seg-env"> 3.12.4 </span><span class="sep" style="--from:var(--ansi-red);--to:var(--ansi-yellow)"></span><span class="seg seg-git-dirty"> main </span><span class="sep" style="--from:var(--ansi-yellow);--to:var(--bg)"></span> git status --short</div>
+        <div class="terminal-line"><span class="ansi-red">??</span> notes.md</div>
+        <div class="terminal-line"><span class="seg seg-context"> luke@forest </span><span class="sep" style="--from:var(--ansi-black);--to:var(--ansi-blue)"></span><span class="seg seg-dir"> ~/projects/skogen </span><span class="sep" style="--from:var(--ansi-blue);--to:var(--ansi-red)"></span><span class="seg seg-env"> 3.12.4 </span><span class="sep" style="--from:var(--ansi-red);--to:var(--ansi-yellow)"></span><span class="seg seg-git-dirty"> main </span><span class="sep" style="--from:var(--ansi-yellow);--to:var(--bg)"></span> <span class="terminal-cursor"> </span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Text Samples</h2>
+
+    <h3>Headings</h3>
+    <h1>H1 — The quick brown fox</h1>
+    <h2>H2 — Jumps over the lazy dog</h2>
+    <h3>H3 — Pack my box with five dozen liquor jugs</h3>
+
+    <h3>Inline elements</h3>
+    <p>Normal text with <code>inline code</code> and a <a href="#">hyperlink</a>. Numbers like <code>42</code> and <code>3.14</code> in context.</p>
+
+    <h3>Contrast check</h3>
+    <p style="color:var(--comment)">Comment text — can you read this clearly?</p>
+    <p style="color:var(--string)">String color on dark background</p>
+    <p style="color:var(--keyword)">Keyword / orange text</p>
+    <p style="color:var(--type)">Type / yellow text</p>
+    <p style="color:var(--primitive)">Primitive / bright orange text</p>
+    <p style="color:var(--variable)">Variable / green text</p>
+    <p style="color:var(--number)">Number / red text</p>
+  </section>
+
+</body>
+</html>

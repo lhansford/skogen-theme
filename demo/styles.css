@@ -1,31 +1,4 @@
-:root {
-  --bg: #2a2a26;
-  --fg: #D0D0D2;
-  --comment: #515b62;
-  --constant: #A1A1A3;
-  --string: #4E683E;
-  --number: #ff7a7a;
-  --punctuation: #D0D0D2;
-  --keyword: #D0883E;
-  --variable: #7D9863;
-  --type: #FFF7D0;
-  --primitive: #FF8445;
-  --selection-bg: #FFF7D0;
-  --selection-fg: #2a2a26;
-  --cursor: #4E683E;
-  --url: #D0883E;
-
-  --ansi-red: #E25E3E;
-  --ansi-red-bright: #DF7861;
-  --ansi-green: #7D9863;
-  --ansi-green-bright: #4E683E;
-  --ansi-yellow: #D0883E;
-  --ansi-yellow-bright: #FF8445;
-  --ansi-blue: #176B87;
-  --ansi-blue-bright: #72D8FD;
-  --ansi-magenta: #B0578D;
-  --ansi-magenta-bright: #fd28ff;
-}
+@import url("palette.css");
 
 * {
   margin: 0;
@@ -97,6 +70,11 @@ section {
   margin-bottom: 0.5rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
+}
+
+.code-block pre {
+  margin: 0;
+  font-family: inherit;
 }
 
 /* Syntax tokens */
@@ -222,9 +200,9 @@ code {
   border-radius: 50%;
 }
 
-.ui-dot-close { background: #E25E3E; }
-.ui-dot-min { background: #D0883E; }
-.ui-dot-max { background: #7D9863; }
+.ui-dot-close { background: var(--ansi-red); }
+.ui-dot-min { background: var(--ansi-yellow); }
+.ui-dot-max { background: var(--ansi-green); }
 
 .ui-titlebar-text {
   flex: 1;
@@ -297,29 +275,28 @@ code {
   white-space: pre;
 }
 
-.terminal-prompt-user {
-  color: var(--ansi-green-bright);
+.seg-context { background: var(--ansi-black); color: var(--fg); }
+.seg-dir { background: var(--ansi-blue); color: var(--ansi-black); }
+.seg-env { background: var(--ansi-red); color: var(--ansi-black); }
+.seg-git { background: var(--ansi-green); color: var(--ansi-black); }
+.seg-git-dirty { background: var(--ansi-yellow); color: var(--ansi-black); }
+
+.sep {
+  display: inline-block;
+  width: 0.6em;
+  height: 1.5em;
+  vertical-align: top;
+  background:
+    linear-gradient(to bottom right, var(--from) 50%, transparent 50.5%) top / 100% 50% no-repeat,
+    linear-gradient(to top right, var(--from) 50%, transparent 50.5%) bottom / 100% 50% no-repeat,
+    var(--to);
 }
 
-.terminal-prompt-dir {
-  color: var(--ansi-blue);
-}
-
-.terminal-prompt-git {
-  color: var(--ansi-green);
-}
-
-.terminal-prompt-env {
-  color: var(--ansi-red);
-}
-
-.terminal-output {
-  color: var(--fg);
-}
+.ansi-red { color: var(--ansi-red); }
 
 .terminal-cursor {
   background: var(--cursor);
-  color: var(--fg);
+  color: var(--cursor-text);
   padding: 0 0.25rem;
   animation: blink 1s step-end infinite;
 }
