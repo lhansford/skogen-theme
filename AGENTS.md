@@ -36,3 +36,13 @@ The zsh theme uses named ANSI colors (`black`, `blue`, `red`, `green`, `yellow`)
 ## Publishing (VS Code)
 
 `npx @vscode/vsce package` builds the `.vsix`. `.vscodeignore` is an allowlist: add a `!path` line for each new file the `.vsix` needs.
+
+## Agent skills
+
+### Issue tracker
+
+Issues live in the Linear team Skogen (`SKO`). See `docs/agents/issue-tracker.md`.
+
+### Domain docs
+
+Single-context: one `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/agents/domain.md`.
