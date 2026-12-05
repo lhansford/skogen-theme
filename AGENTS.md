@@ -13,6 +13,7 @@ A dark color theme for VS Code, Zed, kitty, Ghostty, and zsh (oh-my-zsh), built 
 | `src/skogen/captures.gleam` | source: Tree-sitter capture → syntax role color and italic, with Zed's prefix fallback for lookups |
 | `src/skogen/ansi.gleam` | source: the 16 ANSI colors as numbered slots, shared by every writer |
 | `src/skogen/zed.gleam` | source: Zed writer |
+| `src/skogen/report.gleam` | source: finds the keys whose color is the placeholder |
 | `schemas/zed-theme-v0.2.0.json` | copy of Zed's theme schema, read by the Zed tests |
 | `src/skogen.gleam` | source: scope → role map, output writers |
 | `src/skogen/ffi.mjs` | source: Shiki call, JSON pretty-print |
@@ -24,7 +25,7 @@ A dark color theme for VS Code, Zed, kitty, Ghostty, and zsh (oh-my-zsh), built 
 | `demo/palette.css`, `demo/index.html` | generated |
 | `themes/skogen.zsh-theme` | hand-written |
 
-Each tool has a role record that lists all of its roles. A role takes a palette color or a shared role; a shared role is a top-level constant in `palette.gleam` for a purpose that more than one tool has (see `docs/adr/0001-shared-and-per-tool-roles.md`). Change a color or a scope in the source, then run `mise run build`. Each tool's theme lives in `themes/<tool>/`. A role with no chosen color uses `palette.placeholder` (magenta). Generated files are committed because VS Code, Zed, kitty, and Ghostty read them directly; a hand edit to one is lost on the next build.
+Each tool has a role record that lists all of its roles. A role takes a palette color or a shared role; a shared role is a top-level constant in `palette.gleam` for a purpose that more than one tool has (see `docs/adr/0001-shared-and-per-tool-roles.md`). Change a color or a scope in the source, then run `mise run build`. Each tool's theme lives in `themes/<tool>/`. A role with no chosen color uses `palette.placeholder` (magenta). `mise run build` prints, for each tool, the keys that still use the placeholder; this does not fail the build. Generated files are committed because VS Code, Zed, kitty, and Ghostty read them directly; a hand edit to one is lost on the next build.
 
 The zsh theme uses named ANSI colors (`black`, `blue`, `red`, `green`, `yellow`), so it takes its colors from the kitty palette.
 

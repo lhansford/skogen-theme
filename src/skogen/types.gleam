@@ -20,8 +20,82 @@ pub type Syntax {
   )
 }
 
+pub type Status {
+  Status(color: String, background: String, border: String)
+}
+
+pub type Player {
+  Player(cursor: String, background: String, selection: String)
+}
+
 pub type ZedRoles {
-  ZedRoles(bg: String, fg: String, syntax: Syntax)
+  ZedRoles(
+    bg: String,
+    fg: String,
+    syntax: Syntax,
+    surface_bg: String,
+    elevated_surface_bg: String,
+    titlebar_bg: String,
+    titlebar_inactive_bg: String,
+    tab_bar_bg: String,
+    tab_active_bg: String,
+    tab_inactive_bg: String,
+    border: String,
+    border_focused: String,
+    border_variant: String,
+    border_selected: String,
+    border_disabled: String,
+    border_transparent: String,
+    text_muted: String,
+    text_placeholder: String,
+    text_disabled: String,
+    text_accent: String,
+    icon: String,
+    element_bg: String,
+    ghost_element_bg: String,
+    element_hover: String,
+    element_active: String,
+    element_selected: String,
+    element_disabled: String,
+    drop_target_bg: String,
+    active_line_bg: String,
+    highlighted_line_bg: String,
+    subheader_bg: String,
+    line_number: String,
+    active_line_number: String,
+    invisible: String,
+    wrap_guide: String,
+    active_wrap_guide: String,
+    indent_guide: String,
+    indent_guide_active: String,
+    bracket_highlight_bg: String,
+    read_highlight_bg: String,
+    write_highlight_bg: String,
+    search_match_bg: String,
+    scrollbar_thumb_bg: String,
+    scrollbar_thumb_hover_bg: String,
+    scrollbar_thumb_border: String,
+    scrollbar_track_bg: String,
+    scrollbar_track_border: String,
+    terminal_bright_fg: String,
+    terminal_dim_fg: String,
+    error: Status,
+    warning: Status,
+    info: Status,
+    hint: Status,
+    success: Status,
+    created: Status,
+    deleted: Status,
+    modified: Status,
+    conflict: Status,
+    ignored: Status,
+    renamed: Status,
+    hidden: Status,
+    predictive: Status,
+    unreachable: Status,
+    player: Player,
+    accent: String,
+  )
 }
 
 pub type KittyRoles {
