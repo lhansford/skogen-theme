@@ -1,0 +1,113 @@
+{
+  "$schema": "https://zed.dev/schema/themes/v0.2.0.json",
+  "name": "Skogen",
+  "author": "Luke Hansford",
+  "themes": [
+    {
+      "name": "Skogen",
+      "appearance": "dark",
+      "style": {
+        "background": "#2a2a26",
+        "editor.background": "#2a2a26",
+        "terminal.background": "#2a2a26",
+        "text": "#d0d0d2",
+        "editor.foreground": "#d0d0d2",
+        "terminal.foreground": "#d0d0d2",
+        "terminal.ansi.black": "#000000",
+        "terminal.ansi.red": "#e25e3e",
+        "terminal.ansi.green": "#7d9863",
+        "terminal.ansi.yellow": "#d0883e",
+        "terminal.ansi.blue": "#176b87",
+        "terminal.ansi.magenta": "#b0578d",
+        "terminal.ansi.cyan": "#3f8a82",
+        "terminal.ansi.white": "#dddddd",
+        "terminal.ansi.bright_black": "#767676",
+        "terminal.ansi.bright_red": "#df7861",
+        "terminal.ansi.bright_green": "#4e683e",
+        "terminal.ansi.bright_yellow": "#ff8445",
+        "terminal.ansi.bright_blue": "#72d8fd",
+        "terminal.ansi.bright_magenta": "#fd28ff",
+        "terminal.ansi.bright_cyan": "#7cc4b8",
+        "terminal.ansi.bright_white": "#ffffff",
+        "syntax": {
+          "attribute": {
+            "color": "#7d9863"
+          },
+          "boolean": {
+            "color": "#a1a1a3"
+          },
+          "comment": {
+            "color": "#515b62",
+            "font_style": "italic"
+          },
+          "constant": {
+            "color": "#a1a1a3"
+          },
+          "constructor": {
+            "color": "#fff7d0"
+          },
+          "emphasis": {
+            "color": "#a1a1a3"
+          },
+          "enum": {
+            "color": "#fff7d0"
+          },
+          "function": {
+            "color": "#a1a1a3"
+          },
+          "function.builtin": {
+            "color": "#ff8445"
+          },
+          "keyword": {
+            "color": "#d0883e"
+          },
+          "link_text": {
+            "color": "#a1a1a3"
+          },
+          "link_uri": {
+            "color": "#a1a1a3"
+          },
+          "number": {
+            "color": "#ff7a7a"
+          },
+          "operator": {
+            "color": "#d0883e"
+          },
+          "property": {
+            "color": "#fff7d0"
+          },
+          "punctuation": {
+            "color": "#d0d0d2"
+          },
+          "selector": {
+            "color": "#4e683e"
+          },
+          "string": {
+            "color": "#4e683e"
+          },
+          "string.escape": {
+            "color": "#a1a1a3"
+          },
+          "tag": {
+            "color": "#a1a1a3"
+          },
+          "text.literal": {
+            "color": "#a1a1a3"
+          },
+          "title": {
+            "color": "#a1a1a3"
+          },
+          "type": {
+            "color": "#fff7d0"
+          },
+          "type.builtin": {
+            "color": "#ff8445"
+          },
+          "variable": {
+            "color": "#7d9863"
+          }
+        }
+      }
+    }
+  ]
+}

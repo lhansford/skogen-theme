@@ -16,6 +16,10 @@ _Avoid_: Slot, token color
 A purpose that more than one tool has, such as comment or active tab background. Roles in different tools that refer to the same shared role change together.
 _Avoid_: Common role, global role
 
+**Syntax role**:
+One of the 9 shared roles that color code tokens: comment, constant, string, variable, keyword, primitive, type, number, and punctuation. Every editor's role record holds the same set of syntax roles.
+_Avoid_: Token color, scope color
+
 **ANSI color**:
 One of the 16 numbered terminal colors (0 to 15) that terminal programs ask for by number.
 _Avoid_: Terminal palette, color index

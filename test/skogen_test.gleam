@@ -1,3 +1,4 @@
+import fixtures.{ansi, syntax}
 import gleam/dict.{type Dict}
 import gleam/dynamic/decode
 import gleam/json
@@ -5,29 +6,64 @@ import gleam/list
 import gleam/string
 import gleeunit
 import skogen
-import skogen/types.{
-  type VscodeRoles, Ansi, GhosttyRoles, KittyRoles, VscodeRoles,
-}
+import skogen/captures
+import skogen/palette
+import skogen/types.{type VscodeRoles, GhosttyRoles, KittyRoles, VscodeRoles}
+import skogen/zed
 
 pub fn main() -> Nil {
   gleeunit.main()
 }
 
 const vscode_roles =
-  VscodeRoles(
-    bg: "#000001",
-    fg: "#000002",
-    comment: "#000003",
-    constant: "#000004",
-    string: "#000005",
-    variable: "#000006",
-    keyword: "#000007",
-    primitive: "#000008",
-    type_: "#000009",
-    number: "#00000a",
-    punctuation: "#00000b",
-    badge: "#000011",
-  )
+  VscodeRoles(bg: "#000001", fg: "#000002", syntax:, badge: "#000011")
+
+fn is_hex_color(color: String) -> Bool {
+  case string.pop_grapheme(color) {
+    Ok(#("#", digits)) ->
+      list.contains([6, 8], string.length(digits))
+      && list.all(string.to_graphemes(digits), string.contains(
+        "0123456789abcdef",
+        _,
+      ))
+    _ -> False
+  }
+}
+
+pub fn every_palette_color_a_tool_gets_is_hex_test() {
+  let ghostty_values =
+    string.split(skogen.ghostty(palette.ghostty, palette.ansi), "\n")
+    |> list.filter_map(fn(line) {
+      case string.split(line, " = ") {
+        ["palette", value] -> string.split_once(value, "=") |> result_second
+        [_, value] -> Ok(value)
+        _ -> Error(Nil)
+      }
+    })
+  let colors =
+    list.flatten([
+      kitty_pairs(skogen.kitty(palette.kitty, palette.ansi))
+        |> list.map(fn(pair) { pair.1 }),
+      ghostty_values,
+      dict.values(vscode_colors(palette.vscode)),
+      vscode_scope_colors(palette.vscode) |> list.map(fn(pair) { pair.1 }),
+      zed.style_pairs(palette.zed, palette.ansi)
+        |> list.map(fn(pair) { pair.1 }),
+      captures.colors(palette.syntax)
+        |> list.map(fn(pair) { { pair.1 }.color }),
+    ])
+  assert colors != []
+  list.each(colors, fn(color) {
+    assert is_hex_color(color)
+  })
+}
+
+fn result_second(split: Result(#(String, String), Nil)) -> Result(String, Nil) {
+  case split {
+    Ok(#(_, value)) -> Ok(value)
+    Error(Nil) -> Error(Nil)
+  }
+}
 
 const kitty_roles =
   KittyRoles(
@@ -75,26 +111,6 @@ const ghostty_roles =
     search_selected_fg: "#000018",
     titlebar_bg: "#000019",
     titlebar_fg: "#00001a",
-  )
-
-const ansi =
-  Ansi(
-    black: "#a00000",
-    red: "#a00001",
-    green: "#a00002",
-    yellow: "#a00003",
-    blue: "#a00004",
-    magenta: "#a00005",
-    cyan: "#a00006",
-    white: "#a00007",
-    bright_black: "#a00008",
-    bright_red: "#a00009",
-    bright_green: "#a0000a",
-    bright_yellow: "#a0000b",
-    bright_blue: "#a0000c",
-    bright_magenta: "#a0000d",
-    bright_cyan: "#a0000e",
-    bright_white: "#a0000f",
   )
 
 fn kitty_pairs(text: String) -> List(#(String, String)) {

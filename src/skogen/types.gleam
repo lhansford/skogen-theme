@@ -1,7 +1,13 @@
 pub type VscodeRoles {
-  VscodeRoles(
-    bg: String,
-    fg: String,
+  VscodeRoles(bg: String, fg: String, syntax: Syntax, badge: String)
+}
+
+pub type Highlight {
+  Highlight(color: String, italic: Bool)
+}
+
+pub type Syntax {
+  Syntax(
     comment: String,
     constant: String,
     string: String,
@@ -11,8 +17,11 @@ pub type VscodeRoles {
     type_: String,
     number: String,
     punctuation: String,
-    badge: String,
   )
+}
+
+pub type ZedRoles {
+  ZedRoles(bg: String, fg: String, syntax: Syntax)
 }
 
 pub type KittyRoles {
