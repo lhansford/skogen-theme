@@ -25,6 +25,7 @@ The zsh theme uses named ANSI colors (`black`, `blue`, `red`, `green`, `yellow`)
 
 ## Checking a change
 
+- `mise run test` runs the unit tests in `test/`. Each test gives a writer a role record with known colors and checks the key and color pairs in its output.
 - `mise run demo` opens `demo/index.html`. Shiki renders `demo/samples/*` with VS Code's own grammars and the generated theme, so the code blocks show the real token colors.
 - In VS Code, F5 opens an Extension Development Host with the theme. **Developer: Inspect Editor Tokens and Scopes** shows the scope of any token.
 - `scripts/test_colors.sh` prints the ANSI 16-color grid in the current terminal.

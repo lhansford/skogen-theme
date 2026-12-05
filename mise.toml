@@ -5,6 +5,10 @@ gleam = "latest"
 description = "Generate the themes and the demo from src/skogen/palette.gleam"
 run = "gleam run"
 
+[tasks.test]
+description = "Run the unit tests for the theme writers"
+run = "gleam test"
+
 [tasks.package]
 description = "Build the VS Code .vsix into dist/"
 depends = ["build"]

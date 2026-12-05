@@ -52,7 +52,7 @@ fn write_file(path: String, contents: String) -> Nil {
   io.println("wrote " <> path)
 }
 
-fn vscode_theme(r: Roles) -> Json {
+pub fn vscode_theme(r: Roles) -> Json {
   json.object([
     #("name", json.string("Skogen")),
     #("type", json.string("dark")),
@@ -206,7 +206,7 @@ fn ansi_pairs(a: Ansi, key: fn(Slot) -> String) -> List(#(String, String)) {
   list.map(ansi_slots(a), fn(slot) { #(key(slot), slot.value) })
 }
 
-fn kitty(r: Roles, a: Ansi) -> String {
+pub fn kitty(r: Roles, a: Ansi) -> String {
   let settings = [
     #("foreground", r.fg),
     #("background", r.bg),
@@ -253,7 +253,7 @@ fn kitty(r: Roles, a: Ansi) -> String {
   <> "\n"
 }
 
-fn ghostty(r: Roles, a: Ansi) -> String {
+pub fn ghostty(r: Roles, a: Ansi) -> String {
   let settings = [
     #("background", r.bg),
     #("foreground", r.fg),
