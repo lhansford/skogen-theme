@@ -3,6 +3,7 @@
   "displayName": "Skogen",
   "description": "A dark color theme for VS Code, kitty, Ghostty, and zsh.",
   "version": "0.0.1",
+  "license": "MIT",
   "engines": {
     "vscode": "^1.59.0"
   },

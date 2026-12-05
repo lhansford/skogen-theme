@@ -120,5 +120,4 @@
 
 ## Repo
 
-- [ ] `package.json`: add `publisher` (`vsce package` fails without it), `repository`, `license`, `description`
-- [ ] Add a `LICENSE` file
+- [ ] `package.json`: add `publisher` (`vsce package` fails without it), `repository`
