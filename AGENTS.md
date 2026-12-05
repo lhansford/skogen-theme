@@ -8,8 +8,8 @@ A dark color theme for VS Code, kitty, Ghostty, and zsh (oh-my-zsh), built from 
 
 | File | Kind |
 |------|------|
-| `src/skogen/palette.gleam` | source: hex constants, `roles`, `ansi` |
-| `src/skogen/types.gleam` | source: `Roles` and `Ansi` record types |
+| `src/skogen/palette.gleam` | source: palette colors, shared roles, one role record per tool (`vscode`, `kitty`, `ghostty`), `ansi` |
+| `src/skogen/types.gleam` | source: per-tool role record types and the `Ansi` record type |
 | `src/skogen.gleam` | source: scope → role map, output writers |
 | `src/skogen/ffi.mjs` | source: Shiki call, JSON pretty-print |
 | `demo/template.html`, `demo/styles.css`, `demo/samples/*` | source |
@@ -19,7 +19,7 @@ A dark color theme for VS Code, kitty, Ghostty, and zsh (oh-my-zsh), built from 
 | `demo/palette.css`, `demo/index.html` | generated |
 | `themes/skogen.zsh-theme` | hand-written |
 
-Change a color or a scope in the source, then run `mise run build`. Each tool's theme lives in `themes/<tool>/`. A role with no chosen color uses `palette.placeholder` (magenta). Generated files are committed because VS Code, kitty, and Ghostty read them directly; a hand edit to one is lost on the next build.
+Each tool has a role record that lists all of its roles. A role takes a palette color or a shared role; a shared role is a top-level constant in `palette.gleam` for a purpose that more than one tool has (see `docs/adr/0001-shared-and-per-tool-roles.md`). Change a color or a scope in the source, then run `mise run build`. Each tool's theme lives in `themes/<tool>/`. A role with no chosen color uses `palette.placeholder` (magenta). Generated files are committed because VS Code, kitty, and Ghostty read them directly; a hand edit to one is lost on the next build.
 
 The zsh theme uses named ANSI colors (`black`, `blue`, `red`, `green`, `yellow`), so it takes its colors from the kitty palette.
 

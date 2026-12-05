@@ -1,4 +1,4 @@
-import skogen/types.{Ansi, Roles}
+import skogen/types.{Ansi, GhosttyRoles, KittyRoles, VscodeRoles}
 
 pub const background = "#2a2a26"
 
@@ -57,34 +57,64 @@ pub const bright_white = "#ffffff"
 // TODO: CLANKER-COMMENT: Deliberately wrong color for roles that have no chosen palette color yet.
 pub const placeholder = "#ff00ff"
 
-pub const roles =
-  Roles(
-    bg: background,
-    fg: light_grey,
-    comment: slate,
-    constant: grey,
-    string: dark_green,
-    variable: green,
-    keyword: orange,
-    primitive: bright_orange,
-    type_: cream,
-    number: salmon,
-    punctuation: light_grey,
-    selection_bg: cream,
-    selection_fg: background,
-    cursor: dark_green,
-    cursor_text: light_grey,
-    url: orange,
+pub const bg = background
+
+pub const fg = light_grey
+
+pub const comment = slate
+
+pub const constant = grey
+
+pub const string = dark_green
+
+pub const variable = green
+
+pub const keyword = orange
+
+pub const primitive = bright_orange
+
+pub const type_ = cream
+
+pub const number = salmon
+
+pub const punctuation = light_grey
+
+pub const selection_bg = cream
+
+pub const selection_fg = background
+
+pub const cursor = dark_green
+
+pub const cursor_text = light_grey
+
+pub const titlebar_bg = placeholder
+
+pub const vscode =
+  VscodeRoles(
+    bg: bg,
+    fg: fg,
+    comment: comment,
+    constant: constant,
+    string: string,
+    variable: variable,
+    keyword: keyword,
+    primitive: primitive,
+    type_: type_,
+    number: number,
+    punctuation: punctuation,
     badge: bright_orange,
-    bold: placeholder,
-    split_divider: placeholder,
-    unfocused_split_fill: placeholder,
-    search_match_bg: placeholder,
-    search_match_fg: placeholder,
-    search_selected_bg: placeholder,
-    search_selected_fg: placeholder,
-    titlebar_bg: placeholder,
-    titlebar_fg: placeholder,
+  )
+
+pub const kitty =
+  KittyRoles(
+    bg: bg,
+    fg: fg,
+    selection_bg: selection_bg,
+    selection_fg: selection_fg,
+    cursor: cursor,
+    cursor_text: cursor_text,
+    url: orange,
+    titlebar_bg: titlebar_bg,
     border_active: placeholder,
     border_inactive: placeholder,
     border_bell: placeholder,
@@ -102,6 +132,25 @@ pub const roles =
     mark3_fg: placeholder,
     visual_bell: placeholder,
     cursor_trail: placeholder,
+  )
+
+pub const ghostty =
+  GhosttyRoles(
+    bg: bg,
+    fg: fg,
+    selection_bg: selection_bg,
+    selection_fg: selection_fg,
+    cursor: cursor,
+    cursor_text: cursor_text,
+    bold: placeholder,
+    split_divider: placeholder,
+    unfocused_split_fill: placeholder,
+    search_match_bg: placeholder,
+    search_match_fg: placeholder,
+    search_selected_bg: placeholder,
+    search_selected_fg: placeholder,
+    titlebar_bg: titlebar_bg,
+    titlebar_fg: placeholder,
   )
 
 pub const ansi =
