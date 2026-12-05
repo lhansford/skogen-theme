@@ -1,4 +1,6 @@
-import skogen/types.{Ansi, GhosttyRoles, KittyRoles, VscodeRoles}
+import skogen/types.{
+  Ansi, GhosttyRoles, KittyRoles, Syntax, VscodeRoles, ZedRoles,
+}
 
 pub const background = "#2a2a26"
 
@@ -89,10 +91,8 @@ pub const cursor_text = light_grey
 
 pub const titlebar_bg = placeholder
 
-pub const vscode =
-  VscodeRoles(
-    bg: bg,
-    fg: fg,
+pub const syntax =
+  Syntax(
     comment: comment,
     constant: constant,
     string: string,
@@ -102,8 +102,12 @@ pub const vscode =
     type_: type_,
     number: number,
     punctuation: punctuation,
-    badge: bright_orange,
   )
+
+pub const zed = ZedRoles(bg: bg, fg: fg, syntax: syntax)
+
+pub const vscode =
+  VscodeRoles(bg: bg, fg: fg, syntax: syntax, badge: bright_orange)
 
 pub const kitty =
   KittyRoles(
