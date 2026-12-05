@@ -1,5 +1,5 @@
-pub type Roles {
-  Roles(
+pub type VscodeRoles {
+  VscodeRoles(
     bg: String,
     fg: String,
     comment: String,
@@ -11,21 +11,20 @@ pub type Roles {
     type_: String,
     number: String,
     punctuation: String,
+    badge: String,
+  )
+}
+
+pub type KittyRoles {
+  KittyRoles(
+    bg: String,
+    fg: String,
     selection_bg: String,
     selection_fg: String,
     cursor: String,
     cursor_text: String,
     url: String,
-    badge: String,
-    bold: String,
-    split_divider: String,
-    unfocused_split_fill: String,
-    search_match_bg: String,
-    search_match_fg: String,
-    search_selected_bg: String,
-    search_selected_fg: String,
     titlebar_bg: String,
-    titlebar_fg: String,
     border_active: String,
     border_inactive: String,
     border_bell: String,
@@ -43,6 +42,26 @@ pub type Roles {
     mark3_fg: String,
     visual_bell: String,
     cursor_trail: String,
+  )
+}
+
+pub type GhosttyRoles {
+  GhosttyRoles(
+    bg: String,
+    fg: String,
+    selection_bg: String,
+    selection_fg: String,
+    cursor: String,
+    cursor_text: String,
+    bold: String,
+    split_divider: String,
+    unfocused_split_fill: String,
+    search_match_bg: String,
+    search_match_fg: String,
+    search_selected_bg: String,
+    search_selected_fg: String,
+    titlebar_bg: String,
+    titlebar_fg: String,
   )
 }
 

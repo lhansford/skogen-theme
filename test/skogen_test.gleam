@@ -5,14 +5,16 @@ import gleam/list
 import gleam/string
 import gleeunit
 import skogen
-import skogen/types.{type Roles, Ansi, Roles}
+import skogen/types.{
+  type VscodeRoles, Ansi, GhosttyRoles, KittyRoles, VscodeRoles,
+}
 
 pub fn main() -> Nil {
   gleeunit.main()
 }
 
-const roles =
-  Roles(
+const vscode_roles =
+  VscodeRoles(
     bg: "#000001",
     fg: "#000002",
     comment: "#000003",
@@ -24,21 +26,19 @@ const roles =
     type_: "#000009",
     number: "#00000a",
     punctuation: "#00000b",
+    badge: "#000011",
+  )
+
+const kitty_roles =
+  KittyRoles(
+    bg: "#000001",
+    fg: "#000002",
     selection_bg: "#00000c",
     selection_fg: "#00000d",
     cursor: "#00000e",
     cursor_text: "#00000f",
     url: "#000010",
-    badge: "#000011",
-    bold: "#000012",
-    split_divider: "#000013",
-    unfocused_split_fill: "#000014",
-    search_match_bg: "#000015",
-    search_match_fg: "#000016",
-    search_selected_bg: "#000017",
-    search_selected_fg: "#000018",
     titlebar_bg: "#000019",
-    titlebar_fg: "#00001a",
     border_active: "#00001b",
     border_inactive: "#00001c",
     border_bell: "#00001d",
@@ -56,6 +56,25 @@ const roles =
     mark3_fg: "#000029",
     visual_bell: "#00002a",
     cursor_trail: "#00002b",
+  )
+
+const ghostty_roles =
+  GhosttyRoles(
+    bg: "#000001",
+    fg: "#000002",
+    selection_bg: "#00000c",
+    selection_fg: "#00000d",
+    cursor: "#00000e",
+    cursor_text: "#00000f",
+    bold: "#000012",
+    split_divider: "#000013",
+    unfocused_split_fill: "#000014",
+    search_match_bg: "#000015",
+    search_match_fg: "#000016",
+    search_selected_bg: "#000017",
+    search_selected_fg: "#000018",
+    titlebar_bg: "#000019",
+    titlebar_fg: "#00001a",
   )
 
 const ansi =
@@ -94,7 +113,7 @@ fn kitty_pairs(text: String) -> List(#(String, String)) {
 }
 
 pub fn kitty_writes_each_setting_test() {
-  let pairs = kitty_pairs(skogen.kitty(roles, ansi))
+  let pairs = kitty_pairs(skogen.kitty(kitty_roles, ansi))
   let expected = [
     #("foreground", "#000002"),
     #("background", "#000001"),
@@ -129,7 +148,7 @@ pub fn kitty_writes_each_setting_test() {
 }
 
 pub fn kitty_writes_ansi_colors_in_order_test() {
-  let pairs = kitty_pairs(skogen.kitty(roles, ansi))
+  let pairs = kitty_pairs(skogen.kitty(kitty_roles, ansi))
   let expected = [
     #("color0", "#a00000"),
     #("color1", "#a00001"),
@@ -153,14 +172,14 @@ pub fn kitty_writes_ansi_colors_in_order_test() {
   })
 }
 
-fn vscode_colors(r: Roles) -> Dict(String, String) {
+fn vscode_colors(r: VscodeRoles) -> Dict(String, String) {
   let decoder = decode.at(["colors"], decode.dict(decode.string, decode.string))
   let assert Ok(colors) =
     json.parse(from: json.to_string(skogen.vscode_theme(r)), using: decoder)
   colors
 }
 
-fn vscode_scope_colors(r: Roles) -> List(#(String, String)) {
+fn vscode_scope_colors(r: VscodeRoles) -> List(#(String, String)) {
   let rule = {
     use scopes <- decode.field("scope", decode.list(decode.string))
     use color <- decode.subfield(["settings", "foreground"], decode.string)
@@ -173,7 +192,7 @@ fn vscode_scope_colors(r: Roles) -> List(#(String, String)) {
 }
 
 pub fn vscode_writes_each_ui_color_test() {
-  assert vscode_colors(roles)
+  assert vscode_colors(vscode_roles)
     == dict.from_list([
       #("editor.background", "#000001"),
       #("editor.foreground", "#000002"),
@@ -183,7 +202,7 @@ pub fn vscode_writes_each_ui_color_test() {
 }
 
 pub fn vscode_gives_each_token_rule_its_role_color_test() {
-  let pairs = vscode_scope_colors(roles)
+  let pairs = vscode_scope_colors(vscode_roles)
   let expected = [
     #("comment", "#000003"),
     #("constant", "#000004"),
@@ -201,7 +220,7 @@ pub fn vscode_gives_each_token_rule_its_role_color_test() {
 }
 
 pub fn ghostty_writes_each_setting_test() {
-  let lines = string.split(skogen.ghostty(roles, ansi), "\n")
+  let lines = string.split(skogen.ghostty(ghostty_roles, ansi), "\n")
   let expected = [
     "background = #000001",
     "foreground = #000002",
@@ -225,7 +244,7 @@ pub fn ghostty_writes_each_setting_test() {
 }
 
 pub fn ghostty_writes_ansi_palette_test() {
-  let lines = string.split(skogen.ghostty(roles, ansi), "\n")
+  let lines = string.split(skogen.ghostty(ghostty_roles, ansi), "\n")
   let expected = [
     "palette = 0=#a00000",
     "palette = 1=#a00001",
