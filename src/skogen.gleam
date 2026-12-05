@@ -6,8 +6,10 @@ import gleam/string
 import simplifile
 import skogen/ansi
 import skogen/palette
+import skogen/report
 import skogen/types.{
-  type Ansi, type GhosttyRoles, type KittyRoles, type VscodeRoles,
+  type Ansi, type GhosttyRoles, type KittyRoles, type Syntax, type VscodeRoles,
+  type ZedRoles,
 }
 import skogen/zed
 
@@ -28,6 +30,9 @@ pub fn main() -> Nil {
   |> pretty_json
   |> write_file("themes/zed/skogen.json", _)
   write_file("demo/palette.css", css(vscode, kitty_roles, colors))
+  report_tools(vscode, palette.zed, kitty_roles, ghostty_roles, colors)
+  |> report.lines(palette.placeholder)
+  |> list.each(io.println)
 
   let assert Ok(template) = simplifile.read("demo/template.html")
   use code_blocks <- highlight_samples(theme, samples_json())
@@ -67,15 +72,66 @@ pub fn vscode_theme(r: VscodeRoles) -> Json {
     #("type", json.string("dark")),
     #(
       "colors",
-      json.object([
-        #("editor.background", json.string(r.bg)),
-        #("editor.foreground", json.string(r.fg)),
-        #("activityBarBadge.background", json.string(r.badge)),
-        #("sideBarTitle.foreground", json.string(r.fg)),
-      ]),
+      json.object(
+        list.map(vscode_ui_colors(r), fn(pair) {
+          #(pair.0, json.string(pair.1))
+        }),
+      ),
     ),
     #("tokenColors", json.preprocessed_array(token_rules(r))),
   ])
+}
+
+fn vscode_ui_colors(r: VscodeRoles) -> List(#(String, String)) {
+  [
+    #("editor.background", r.bg),
+    #("editor.foreground", r.fg),
+    #("activityBarBadge.background", r.badge),
+    #("sideBarTitle.foreground", r.fg),
+  ]
+}
+
+fn report_tools(
+  v: VscodeRoles,
+  z: ZedRoles,
+  k: KittyRoles,
+  g: GhosttyRoles,
+  a: Ansi,
+) -> List(#(String, List(#(String, String)))) {
+  let syntax =
+    list.map(syntax_pairs(v.syntax), fn(pair) { #("syntax." <> pair.0, pair.1) })
+  [
+    #("VS Code", list.append(vscode_ui_colors(v), syntax)),
+    #("Zed", zed.report_pairs(z, a)),
+    #(
+      "kitty",
+      list.append(
+        kitty_settings(k),
+        ansi.pairs(a, fn(slot) { "color" <> int.to_string(slot.index) }),
+      ),
+    ),
+    #(
+      "Ghostty",
+      list.append(
+        ghostty_settings(g),
+        ansi.pairs(a, fn(slot) { "palette " <> int.to_string(slot.index) }),
+      ),
+    ),
+  ]
+}
+
+fn syntax_pairs(s: Syntax) -> List(#(String, String)) {
+  [
+    #("comment", s.comment),
+    #("constant", s.constant),
+    #("string", s.string),
+    #("variable", s.variable),
+    #("keyword", s.keyword),
+    #("primitive", s.primitive),
+    #("type", s.type_),
+    #("number", s.number),
+    #("punctuation", s.punctuation),
+  ]
 }
 
 fn token_rules(r: VscodeRoles) -> List(Json) {
@@ -186,8 +242,8 @@ fn slot_label(slot: ansi.Slot) -> String {
   }
 }
 
-pub fn kitty(r: KittyRoles, a: Ansi) -> String {
-  let settings = [
+fn kitty_settings(r: KittyRoles) -> List(#(String, String)) {
+  [
     #("foreground", r.fg),
     #("background", r.bg),
     #("selection_foreground", r.selection_fg),
@@ -215,6 +271,10 @@ pub fn kitty(r: KittyRoles, a: Ansi) -> String {
     #("mark3_foreground", r.mark3_fg),
     #("mark3_background", r.mark3_bg),
   ]
+}
+
+pub fn kitty(r: KittyRoles, a: Ansi) -> String {
+  let settings = kitty_settings(r)
   let colors = ansi.pairs(a, fn(slot) { "color" <> int.to_string(slot.index) })
   let lines =
     list.map(list.append(settings, colors), fn(pair) {
@@ -233,8 +293,8 @@ pub fn kitty(r: KittyRoles, a: Ansi) -> String {
   <> "\n"
 }
 
-pub fn ghostty(r: GhosttyRoles, a: Ansi) -> String {
-  let settings = [
+fn ghostty_settings(r: GhosttyRoles) -> List(#(String, String)) {
+  [
     #("background", r.bg),
     #("foreground", r.fg),
     #("selection-background", r.selection_bg),
@@ -251,6 +311,10 @@ pub fn ghostty(r: GhosttyRoles, a: Ansi) -> String {
     #("window-titlebar-background", r.titlebar_bg),
     #("window-titlebar-foreground", r.titlebar_fg),
   ]
+}
+
+pub fn ghostty(r: GhosttyRoles, a: Ansi) -> String {
+  let settings = ghostty_settings(r)
   let colors =
     list.map(ansi.slots(a), fn(slot) {
       #("palette", int.to_string(slot.index) <> "=" <> slot.value)

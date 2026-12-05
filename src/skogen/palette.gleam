@@ -1,5 +1,5 @@
 import skogen/types.{
-  Ansi, GhosttyRoles, KittyRoles, Syntax, VscodeRoles, ZedRoles,
+  Ansi, GhosttyRoles, KittyRoles, Player, Status, Syntax, VscodeRoles, ZedRoles,
 }
 
 pub const background = "#2a2a26"
@@ -91,6 +91,16 @@ pub const cursor_text = light_grey
 
 pub const titlebar_bg = placeholder
 
+pub const tab_bar_bg = placeholder
+
+pub const tab_active_bg = placeholder
+
+pub const tab_inactive_bg = placeholder
+
+pub const search_match_bg = placeholder
+
+const unset_status = Status(placeholder, placeholder, placeholder)
+
 pub const syntax =
   Syntax(
     comment: comment,
@@ -104,7 +114,79 @@ pub const syntax =
     punctuation: punctuation,
   )
 
-pub const zed = ZedRoles(bg: bg, fg: fg, syntax: syntax)
+pub const zed =
+  ZedRoles(
+    bg: bg,
+    fg: fg,
+    syntax: syntax,
+    surface_bg: placeholder,
+    elevated_surface_bg: placeholder,
+    titlebar_bg: titlebar_bg,
+    titlebar_inactive_bg: placeholder,
+    tab_bar_bg: tab_bar_bg,
+    tab_active_bg: tab_active_bg,
+    tab_inactive_bg: tab_inactive_bg,
+    border: placeholder,
+    border_focused: placeholder,
+    border_variant: placeholder,
+    border_selected: placeholder,
+    border_disabled: placeholder,
+    border_transparent: placeholder,
+    text_muted: placeholder,
+    text_placeholder: placeholder,
+    text_disabled: placeholder,
+    text_accent: placeholder,
+    icon: placeholder,
+    element_bg: placeholder,
+    ghost_element_bg: placeholder,
+    element_hover: placeholder,
+    element_active: placeholder,
+    element_selected: placeholder,
+    element_disabled: placeholder,
+    drop_target_bg: placeholder,
+    active_line_bg: placeholder,
+    highlighted_line_bg: placeholder,
+    subheader_bg: placeholder,
+    line_number: placeholder,
+    active_line_number: placeholder,
+    invisible: placeholder,
+    wrap_guide: placeholder,
+    active_wrap_guide: placeholder,
+    indent_guide: placeholder,
+    indent_guide_active: placeholder,
+    bracket_highlight_bg: placeholder,
+    read_highlight_bg: placeholder,
+    write_highlight_bg: placeholder,
+    search_match_bg: search_match_bg,
+    scrollbar_thumb_bg: placeholder,
+    scrollbar_thumb_hover_bg: placeholder,
+    scrollbar_thumb_border: placeholder,
+    scrollbar_track_bg: placeholder,
+    scrollbar_track_border: placeholder,
+    terminal_bright_fg: placeholder,
+    terminal_dim_fg: placeholder,
+    error: unset_status,
+    warning: unset_status,
+    info: unset_status,
+    hint: unset_status,
+    success: unset_status,
+    created: unset_status,
+    deleted: unset_status,
+    modified: unset_status,
+    conflict: unset_status,
+    ignored: unset_status,
+    renamed: unset_status,
+    hidden: unset_status,
+    predictive: unset_status,
+    unreachable: unset_status,
+    player: Player(
+      cursor: cursor,
+      background: placeholder,
+      selection: cream
+      <> "3d",
+    ),
+    accent: placeholder,
+  )
 
 pub const vscode =
   VscodeRoles(bg: bg, fg: fg, syntax: syntax, badge: bright_orange)
@@ -122,11 +204,11 @@ pub const kitty =
     border_active: placeholder,
     border_inactive: placeholder,
     border_bell: placeholder,
-    tab_active_bg: placeholder,
+    tab_active_bg: tab_active_bg,
     tab_active_fg: placeholder,
-    tab_inactive_bg: placeholder,
+    tab_inactive_bg: tab_inactive_bg,
     tab_inactive_fg: placeholder,
-    tab_bar_bg: placeholder,
+    tab_bar_bg: tab_bar_bg,
     tab_bar_margin: placeholder,
     mark1_bg: placeholder,
     mark1_fg: placeholder,
@@ -149,7 +231,7 @@ pub const ghostty =
     bold: placeholder,
     split_divider: placeholder,
     unfocused_split_fill: placeholder,
-    search_match_bg: placeholder,
+    search_match_bg: search_match_bg,
     search_match_fg: placeholder,
     search_selected_bg: placeholder,
     search_selected_fg: placeholder,
