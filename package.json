@@ -4,6 +4,11 @@
   "description": "A dark color theme for VS Code, kitty, Ghostty, and zsh.",
   "version": "0.0.1",
   "license": "MIT",
+  "publisher": "lhansford",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lhansford/skogen-theme"
+  },
   "engines": {
     "vscode": "^1.59.0"
   },

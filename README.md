@@ -4,7 +4,7 @@ A dark color theme for VS Code, kitty, Ghostty, and zsh.
 
 ## Install
 
-- **VS Code**: run `npx @vscode/vsce package`, then `code --install-extension skogen-0.0.1.vsix`. Pick "Skogen" in **Preferences: Color Theme**.
+- **VS Code**: run `mise run package`, then `code --install-extension dist/skogen-0.0.1.vsix`. Pick "Skogen" in **Preferences: Color Theme**.
 - **Kitty**: add `include /path/to/skogen-theme/themes/kitty/skogen.conf` to `~/.config/kitty/kitty.conf`.
 - **Ghostty**: run `ln -s /path/to/skogen-theme/themes/ghostty/Skogen ~/.config/ghostty/themes/`, then add `theme = Skogen` to `~/.config/ghostty/config`.
 - **Zsh (oh-my-zsh)**: run `ln -s /path/to/skogen-theme/themes/skogen.zsh-theme "$ZSH_CUSTOM/themes/"`, then set `ZSH_THEME="skogen"` in `~/.zshrc`. Needs a Powerline-patched font.

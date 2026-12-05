@@ -36,7 +36,7 @@ The zsh theme uses named ANSI colors (`black`, `blue`, `red`, `green`, `yellow`)
 
 ## Publishing (VS Code)
 
-`npx @vscode/vsce package` builds the `.vsix`. `.vscodeignore` is an allowlist: add a `!path` line for each new file the `.vsix` needs.
+`mise run package` runs `build`, then writes the `.vsix` to `dist/`. `.vscodeignore` is an allowlist: add a `!path` line for each new file the `.vsix` needs.
 
 ## Agent skills
 

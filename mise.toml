@@ -5,5 +5,10 @@ gleam = "latest"
 description = "Generate the themes and the demo from src/skogen/palette.gleam"
 run = "gleam run"
 
+[tasks.package]
+description = "Build the VS Code .vsix into dist/"
+depends = ["build"]
+run = "mkdir -p dist && npx @vscode/vsce package --out dist/"
+
 [tasks.demo]
 run = "open ./demo/index.html"

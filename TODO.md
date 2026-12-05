@@ -115,9 +115,3 @@
 - [ ] `prompt_git`: change `if $(git rev-parse …)` to `if git rev-parse --is-inside-work-tree &>/dev/null`
 - [ ] `prompt_env`: make `version` and `version_array` `local`
 - [ ] `prompt_env`: add `(( $+commands[mise] )) || return` so prompts do not print "command not found" without mise
-
----
-
-## Repo
-
-- [ ] `package.json`: add `publisher` (`vsce package` fails without it), `repository`
