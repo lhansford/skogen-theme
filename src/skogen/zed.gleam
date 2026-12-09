@@ -12,6 +12,10 @@ pub fn style_pairs(r: ZedRoles, a: Ansi) -> List(#(String, String)) {
         False -> "terminal.ansi." <> slot.name
       }
     })
+  let dim =
+    list.map(ansi.dims(a), fn(pair) {
+      #("terminal.ansi.dim_" <> pair.0, pair.1)
+    })
   list.flatten([
     [
       #("background", r.bg),
@@ -88,6 +92,7 @@ pub fn style_pairs(r: ZedRoles, a: Ansi) -> List(#(String, String)) {
       #("terminal.dim_foreground", r.terminal_dim_fg),
     ],
     terminal,
+    dim,
     list.flat_map(statuses(r), fn(pair) {
       let #(name, s) = pair
       [

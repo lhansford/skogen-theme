@@ -166,5 +166,13 @@ pub type Ansi {
     bright_magenta: String,
     bright_cyan: String,
     bright_white: String,
+    dim_black: String,
+    dim_red: String,
+    dim_green: String,
+    dim_yellow: String,
+    dim_blue: String,
+    dim_magenta: String,
+    dim_cyan: String,
+    dim_white: String,
   )
 }

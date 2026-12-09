@@ -188,6 +188,23 @@ pub fn kitty_writes_ansi_colors_in_order_test() {
   })
 }
 
+const dim_colors = [
+  "#a00010", "#a00011", "#a00012", "#a00013", "#a00014", "#a00015", "#a00016",
+  "#a00017",
+]
+
+pub fn kitty_and_ghostty_write_no_dim_colors_test() {
+  let outputs = [
+    skogen.kitty(kitty_roles, ansi),
+    skogen.ghostty(ghostty_roles, ansi),
+  ]
+  list.each(outputs, fn(output) {
+    list.each(dim_colors, fn(color) {
+      assert !string.contains(output, color)
+    })
+  })
+}
+
 fn vscode_colors(r: VscodeRoles) -> Dict(String, String) {
   let decoder = decode.at(["colors"], decode.dict(decode.string, decode.string))
   let assert Ok(colors) =

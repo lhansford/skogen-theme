@@ -116,6 +116,23 @@ pub fn terminal_gets_the_16_ansi_colors_test() {
   })
 }
 
+pub fn terminal_gets_the_8_dim_colors_test() {
+  let colors = style_colors()
+  let expected = [
+    #("terminal.ansi.dim_black", "#a00010"),
+    #("terminal.ansi.dim_red", "#a00011"),
+    #("terminal.ansi.dim_green", "#a00012"),
+    #("terminal.ansi.dim_yellow", "#a00013"),
+    #("terminal.ansi.dim_blue", "#a00014"),
+    #("terminal.ansi.dim_magenta", "#a00015"),
+    #("terminal.ansi.dim_cyan", "#a00016"),
+    #("terminal.ansi.dim_white", "#a00017"),
+  ]
+  list.each(expected, fn(pair) {
+    assert dict.get(colors, pair.0) == Ok(pair.1)
+  })
+}
+
 pub fn syntax_uses_the_capture_map_test() {
   assert syntax_style("keyword") == #("#000007", "")
   assert syntax_style("string.escape") == #("#000004", "")
