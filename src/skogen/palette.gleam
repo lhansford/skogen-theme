@@ -191,6 +191,10 @@ pub const zed =
 pub const vscode =
   VscodeRoles(bg: bg, fg: fg, syntax: syntax, badge: bright_orange)
 
+pub const gram = zed
+
+pub const zed_format = [#("Zed", zed), #("Gram", gram)]
+
 pub const kitty =
   KittyRoles(
     bg: bg,

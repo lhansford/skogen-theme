@@ -47,8 +47,10 @@ pub fn every_palette_color_a_tool_gets_is_hex_test() {
       ghostty_values,
       dict.values(vscode_colors(palette.vscode)),
       vscode_scope_colors(palette.vscode) |> list.map(fn(pair) { pair.1 }),
-      zed.style_pairs(palette.zed, palette.ansi)
-        |> list.map(fn(pair) { pair.1 }),
+      list.flat_map(palette.zed_format, fn(tool) {
+        zed.style_pairs(tool.1, palette.ansi)
+        |> list.map(fn(pair) { pair.1 })
+      }),
       captures.colors(palette.syntax)
         |> list.map(fn(pair) { { pair.1 }.color }),
     ])

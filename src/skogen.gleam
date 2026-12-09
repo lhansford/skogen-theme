@@ -21,16 +21,19 @@ pub fn main() -> Nil {
   let kitty_roles = palette.kitty
   let ghostty_roles = palette.ghostty
   let colors = palette.ansi
-  let theme = vscode_theme(vscode) |> json.to_string |> pretty_json
+  let theme = json_text(vscode_theme(vscode))
   write_file("themes/vscode/skogen-color-theme.json", theme)
   write_file("themes/kitty/skogen.conf", kitty(kitty_roles, colors))
   write_file("themes/ghostty/Skogen", ghostty(ghostty_roles, colors))
-  zed.theme(palette.zed, colors)
-  |> json.to_string
-  |> pretty_json
-  |> write_file("themes/zed/skogen.json", _)
+  list.each(palette.zed_format, fn(tool) {
+    let #(name, roles) = tool
+    write_file(
+      "themes/" <> string.lowercase(name) <> "/skogen.json",
+      json_text(zed.theme(roles, colors)),
+    )
+  })
   write_file("demo/palette.css", css(vscode, kitty_roles, colors))
-  report_tools(vscode, palette.zed, kitty_roles, ghostty_roles, colors)
+  report_tools(vscode, palette.zed_format, kitty_roles, ghostty_roles, colors)
   |> report.lines(palette.placeholder)
   |> list.each(io.println)
 
@@ -60,6 +63,10 @@ fn highlight_samples(
   samples_json: String,
   done: fn(String) -> Nil,
 ) -> Nil
+
+fn json_text(value: Json) -> String {
+  value |> json.to_string |> pretty_json
+}
 
 fn write_file(path: String, contents: String) -> Nil {
   let assert Ok(Nil) = simplifile.write(to: path, contents: contents)
@@ -93,31 +100,35 @@ fn vscode_ui_colors(r: VscodeRoles) -> List(#(String, String)) {
 
 fn report_tools(
   v: VscodeRoles,
-  z: ZedRoles,
+  zed_format: List(#(String, ZedRoles)),
   k: KittyRoles,
   g: GhosttyRoles,
   a: Ansi,
 ) -> List(#(String, List(#(String, String)))) {
   let syntax =
     list.map(syntax_pairs(v.syntax), fn(pair) { #("syntax." <> pair.0, pair.1) })
-  [
-    #("VS Code", list.append(vscode_ui_colors(v), syntax)),
-    #("Zed", zed.report_pairs(z, a)),
-    #(
-      "kitty",
-      list.append(
-        kitty_settings(k),
-        ansi.pairs(a, fn(slot) { "color" <> int.to_string(slot.index) }),
+  let zed_reports =
+    list.map(zed_format, fn(tool) { #(tool.0, zed.report_pairs(tool.1, a)) })
+  list.flatten([
+    [#("VS Code", list.append(vscode_ui_colors(v), syntax))],
+    zed_reports,
+    [
+      #(
+        "kitty",
+        list.append(
+          kitty_settings(k),
+          ansi.pairs(a, fn(slot) { "color" <> int.to_string(slot.index) }),
+        ),
       ),
-    ),
-    #(
-      "Ghostty",
-      list.append(
-        ghostty_settings(g),
-        ansi.pairs(a, fn(slot) { "palette " <> int.to_string(slot.index) }),
+      #(
+        "Ghostty",
+        list.append(
+          ghostty_settings(g),
+          ansi.pairs(a, fn(slot) { "palette " <> int.to_string(slot.index) }),
+        ),
       ),
-    ),
-  ]
+    ],
+  ])
 }
 
 fn syntax_pairs(s: Syntax) -> List(#(String, String)) {

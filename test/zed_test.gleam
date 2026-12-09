@@ -38,14 +38,17 @@ fn schema_style_keys() -> List(String) {
 
 pub fn every_style_key_is_in_the_zed_schema_test() {
   let known = schema_style_keys()
-  let keys = [
-    "syntax",
-    "players",
-    "accents",
-    ..list.map(zed.style_pairs(palette.zed, palette.ansi), fn(pair) { pair.0 })
-  ]
-  list.each(keys, fn(key) {
-    assert list.contains(known, key)
+  list.each(palette.zed_format, fn(tool) {
+    let #(_, roles) = tool
+    let keys = [
+      "syntax",
+      "players",
+      "accents",
+      ..list.map(zed.style_pairs(roles, palette.ansi), fn(pair) { pair.0 })
+    ]
+    list.each(keys, fn(key) {
+      assert list.contains(known, key)
+    })
   })
 }
 
