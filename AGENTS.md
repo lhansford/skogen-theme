@@ -1,6 +1,6 @@
 # Skogen Theme
 
-A dark color theme for VS Code, Zed, kitty, Ghostty, and zsh (oh-my-zsh), built from one palette.
+A dark color theme for VS Code, Zed, Gram, kitty, Ghostty, and zsh (oh-my-zsh), built from one palette.
 
 ## Single source of truth
 
@@ -8,7 +8,7 @@ A dark color theme for VS Code, Zed, kitty, Ghostty, and zsh (oh-my-zsh), built 
 
 | File | Kind |
 |------|------|
-| `src/skogen/palette.gleam` | source: palette colors, shared roles, one role record per tool (`vscode`, `zed`, `kitty`, `ghostty`), the shared `syntax` record, `ansi` |
+| `src/skogen/palette.gleam` | source: palette colors, shared roles, one role record per tool (`vscode`, `zed`, `gram`, `kitty`, `ghostty`), `zed_format` (the tools that take a Zed theme file: Zed, and Gram, a fork of Zed), the shared `syntax` record, `ansi` |
 | `src/skogen/types.gleam` | source: per-tool role record types, the `Syntax` and `Ansi` record types |
 | `src/skogen/captures.gleam` | source: Tree-sitter capture → syntax role color and italic, with Zed's prefix fallback for lookups |
 | `src/skogen/ansi.gleam` | source: the 16 ANSI colors as numbered slots, shared by every writer |
@@ -20,6 +20,7 @@ A dark color theme for VS Code, Zed, kitty, Ghostty, and zsh (oh-my-zsh), built 
 | `demo/template.html`, `demo/styles.css`, `demo/samples/*` | source |
 | `themes/vscode/skogen-color-theme.json` | generated |
 | `themes/zed/skogen.json` | generated |
+| `themes/gram/skogen.json` | generated |
 | `themes/kitty/skogen.conf` | generated |
 | `themes/ghostty/Skogen` | generated |
 | `demo/palette.css`, `demo/index.html` | generated |
@@ -34,7 +35,7 @@ The zsh theme uses named ANSI colors (`black`, `blue`, `red`, `green`, `yellow`)
 - `mise run test` runs the unit tests in `test/`. Each test gives a writer a role record with known colors and checks the key and color pairs in its output.
 - `mise run demo` opens `demo/index.html`. Shiki renders `demo/samples/*` with VS Code's own grammars and the generated theme, so the code blocks show the real token colors.
 - The tests also fail if a Zed style key is not in the property list of `schemas/zed-theme-v0.2.0.json`, or if any tool gets a palette color that is not `#rrggbb` or `#rrggbbaa`. Zed's own schema accepts unknown keys and any color string, so a schema validator would catch neither. Test fixtures shared by several test files are in `test/fixtures.gleam`.
-- In Zed, copy or link `themes/zed/skogen.json` into `~/.config/zed/themes/` and pick Skogen in **theme selector: toggle**.
+- In Zed, copy or link `themes/zed/skogen.json` into `~/.config/zed/themes/` and pick Skogen in **theme selector: toggle**. For Gram, do the same with `themes/gram/skogen.json` and `~/.config/gram/themes/`.
 - In VS Code, F5 opens an Extension Development Host with the theme. **Developer: Inspect Editor Tokens and Scopes** shows the scope of any token.
 - `scripts/test_colors.sh` prints the ANSI 16-color grid in the current terminal.
 
