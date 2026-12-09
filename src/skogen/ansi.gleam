@@ -26,6 +26,19 @@ pub fn slots(a: Ansi) -> List(Slot) {
   ]
 }
 
+pub fn dims(a: Ansi) -> List(#(String, String)) {
+  [
+    #("black", a.dim_black),
+    #("red", a.dim_red),
+    #("green", a.dim_green),
+    #("yellow", a.dim_yellow),
+    #("blue", a.dim_blue),
+    #("magenta", a.dim_magenta),
+    #("cyan", a.dim_cyan),
+    #("white", a.dim_white),
+  ]
+}
+
 pub fn is_bright(slot: Slot) -> Bool {
   slot.index >= 8
 }

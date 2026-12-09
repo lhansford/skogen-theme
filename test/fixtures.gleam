@@ -104,4 +104,12 @@ pub const ansi =
     bright_magenta: "#a0000d",
     bright_cyan: "#a0000e",
     bright_white: "#a0000f",
+    dim_black: "#a00010",
+    dim_red: "#a00011",
+    dim_green: "#a00012",
+    dim_yellow: "#a00013",
+    dim_blue: "#a00014",
+    dim_magenta: "#a00015",
+    dim_cyan: "#a00016",
+    dim_white: "#a00017",
   )

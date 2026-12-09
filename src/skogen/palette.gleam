@@ -257,4 +257,12 @@ pub const ansi =
     bright_magenta: bright_magenta,
     bright_cyan: bright_cyan,
     bright_white: bright_white,
+    dim_black: placeholder,
+    dim_red: placeholder,
+    dim_green: placeholder,
+    dim_yellow: placeholder,
+    dim_blue: placeholder,
+    dim_magenta: placeholder,
+    dim_cyan: placeholder,
+    dim_white: placeholder,
   )
