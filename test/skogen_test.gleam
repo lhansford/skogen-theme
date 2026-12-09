@@ -7,6 +7,7 @@ import gleam/string
 import gleeunit
 import skogen
 import skogen/captures
+import skogen/flow
 import skogen/palette
 import skogen/types.{type VscodeRoles, GhosttyRoles, KittyRoles, VscodeRoles}
 import skogen/zed
@@ -51,6 +52,8 @@ pub fn every_palette_color_a_tool_gets_is_hex_test() {
         zed.style_pairs(tool.1, palette.ansi)
         |> list.map(fn(pair) { pair.1 })
       }),
+      flow.report_pairs(palette.flow, palette.ansi)
+        |> list.map(fn(pair) { pair.1 }),
       captures.colors(palette.syntax)
         |> list.map(fn(pair) { { pair.1 }.color }),
     ])

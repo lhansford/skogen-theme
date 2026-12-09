@@ -5,11 +5,12 @@ import gleam/list
 import gleam/string
 import simplifile
 import skogen/ansi
+import skogen/flow
+import skogen/hex
 import skogen/palette
 import skogen/report
 import skogen/types.{
   type Ansi, type GhosttyRoles, type KittyRoles, type Syntax, type VscodeRoles,
-  type ZedRoles,
 }
 import skogen/zed
 
@@ -32,8 +33,22 @@ pub fn main() -> Nil {
       json_text(zed.theme(roles, colors)),
     )
   })
+  write_file(
+    "themes/flow/skogen.json",
+    json_text(flow.theme(palette.flow, colors)),
+  )
   write_file("demo/palette.css", css(vscode, kitty_roles, colors))
-  report_tools(vscode, palette.zed_format, kitty_roles, ghostty_roles, colors)
+  list.flatten([
+    [#("VS Code", vscode_report_pairs(vscode))],
+    list.map(palette.zed_format, fn(tool) {
+      #(tool.0, zed.report_pairs(tool.1, colors))
+    }),
+    [
+      #("Flow", flow.report_pairs(palette.flow, colors)),
+      #("kitty", kitty_report_pairs(kitty_roles, colors)),
+      #("Ghostty", ghostty_report_pairs(ghostty_roles, colors)),
+    ],
+  ])
   |> report.lines(palette.placeholder)
   |> list.each(io.println)
 
@@ -69,6 +84,13 @@ fn json_text(value: Json) -> String {
 }
 
 fn write_file(path: String, contents: String) -> Nil {
+  let folder =
+    string.split(path, "/")
+    |> list.reverse
+    |> list.drop(1)
+    |> list.reverse
+    |> string.join("/")
+  let assert Ok(Nil) = simplifile.create_directory_all(folder)
   let assert Ok(Nil) = simplifile.write(to: path, contents: contents)
   io.println("wrote " <> path)
 }
@@ -98,37 +120,24 @@ fn vscode_ui_colors(r: VscodeRoles) -> List(#(String, String)) {
   ]
 }
 
-fn report_tools(
-  v: VscodeRoles,
-  zed_format: List(#(String, ZedRoles)),
-  k: KittyRoles,
-  g: GhosttyRoles,
-  a: Ansi,
-) -> List(#(String, List(#(String, String)))) {
+fn vscode_report_pairs(v: VscodeRoles) -> List(#(String, String)) {
   let syntax =
     list.map(syntax_pairs(v.syntax), fn(pair) { #("syntax." <> pair.0, pair.1) })
-  let zed_reports =
-    list.map(zed_format, fn(tool) { #(tool.0, zed.report_pairs(tool.1, a)) })
-  list.flatten([
-    [#("VS Code", list.append(vscode_ui_colors(v), syntax))],
-    zed_reports,
-    [
-      #(
-        "kitty",
-        list.append(
-          kitty_settings(k),
-          ansi.pairs(a, fn(slot) { "color" <> int.to_string(slot.index) }),
-        ),
-      ),
-      #(
-        "Ghostty",
-        list.append(
-          ghostty_settings(g),
-          ansi.pairs(a, fn(slot) { "palette " <> int.to_string(slot.index) }),
-        ),
-      ),
-    ],
-  ])
+  list.append(vscode_ui_colors(v), syntax)
+}
+
+fn kitty_report_pairs(k: KittyRoles, a: Ansi) -> List(#(String, String)) {
+  list.append(
+    kitty_settings(k),
+    ansi.pairs(a, fn(slot) { "color" <> int.to_string(slot.index) }),
+  )
+}
+
+fn ghostty_report_pairs(g: GhosttyRoles, a: Ansi) -> List(#(String, String)) {
+  list.append(
+    ghostty_settings(g),
+    ansi.pairs(a, fn(slot) { "palette " <> int.to_string(slot.index) }),
+  )
 }
 
 fn syntax_pairs(s: Syntax) -> List(#(String, String)) {
@@ -460,12 +469,9 @@ fn ansi_swatches(a: Ansi) -> String {
   |> string.join("\n")
 }
 
-fn text_on(hex: String) -> String {
-  let channel = fn(start) {
-    let assert Ok(value) = int.base_parse(string.slice(hex, start, 2), 16)
-    value
-  }
-  case channel(1) * 299 + channel(3) * 587 + channel(5) * 114 < 128_000 {
+fn text_on(color: String) -> String {
+  let #(red, green, blue) = hex.channels(color)
+  case red * 299 + green * 587 + blue * 114 < 128_000 {
     True -> "var(--fg)"
     False -> "var(--bg)"
   }

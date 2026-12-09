@@ -32,6 +32,24 @@ pub fn colors(s: Syntax) -> List(#(String, Highlight)) {
   ]
 }
 
+const zed_only = ["emphasis", "enum", "link_text", "link_uri", "title"]
+
+pub fn flow_colors(s: Syntax) -> List(#(String, Highlight)) {
+  colors(s)
+  |> list.filter(fn(capture) { !list.contains(zed_only, capture.0) })
+  |> list.append([
+    #("markup.heading", plain(s.constant)),
+    #("markup.italic", plain(s.constant)),
+    #("markup.link.label", plain(s.constant)),
+    #("markup.link.url", plain(s.constant)),
+    #("markup.raw", plain(s.constant)),
+    #("text.emphasis", plain(s.constant)),
+    #("text.reference", plain(s.constant)),
+    #("text.title", plain(s.constant)),
+    #("text.uri", plain(s.constant)),
+  ])
+}
+
 fn plain(color: String) -> Highlight {
   Highlight(color:, italic: False)
 }

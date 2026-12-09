@@ -1,6 +1,6 @@
 # Skogen Theme
 
-A dark color theme for VS Code, Zed, Gram, kitty, Ghostty, and zsh (oh-my-zsh), built from one palette.
+A dark color theme for VS Code, Zed, Gram, Flow Control, kitty, Ghostty, and zsh (oh-my-zsh), built from one palette.
 
 ## Single source of truth
 
@@ -8,11 +8,12 @@ A dark color theme for VS Code, Zed, Gram, kitty, Ghostty, and zsh (oh-my-zsh), 
 
 | File | Kind |
 |------|------|
-| `src/skogen/palette.gleam` | source: palette colors, shared roles, one role record per tool (`vscode`, `zed`, `gram`, `kitty`, `ghostty`), `zed_format` (the tools that take a Zed theme file: Zed, and Gram, a fork of Zed), the shared `syntax` record, `ansi` |
+| `src/skogen/palette.gleam` | source: palette colors, shared roles, one role record per tool (`vscode`, `zed`, `gram`, `flow`, `kitty`, `ghostty`), `zed_format` (the tools that take a Zed theme file: Zed, and Gram, a fork of Zed), the shared `syntax` record, `ansi` |
 | `src/skogen/types.gleam` | source: per-tool role record types, the `Syntax` and `Ansi` record types |
-| `src/skogen/captures.gleam` | source: Tree-sitter capture → syntax role color and italic, with Zed's prefix fallback for lookups |
+| `src/skogen/captures.gleam` | source: Tree-sitter capture → syntax role color and italic, with Zed's prefix fallback for lookups. `flow_colors` is Flow's list: Zed's, minus the Zed-only names, plus the `markup.*` and `text.*` names that Flow's highlight queries (`neurocyte/flow-syntax`) emit |
 | `src/skogen/ansi.gleam` | source: the 16 ANSI colors as numbered slots, shared by every writer |
 | `src/skogen/zed.gleam` | source: Zed writer |
+| `src/skogen/flow.gleam` | source: Flow writer. `flow.keys` is the only list of Flow's 44 UI keys in `src/`: it maps each key's fg and bg to Flow roles. Also writes tokens from `captures.flow_colors` and the ANSI colors |
 | `src/skogen/report.gleam` | source: finds the keys whose color is the placeholder |
 | `schemas/zed-theme-v0.2.0.json` | copy of Zed's theme schema, read by the Zed tests |
 | `src/skogen.gleam` | source: scope → role map, output writers |
@@ -21,6 +22,7 @@ A dark color theme for VS Code, Zed, Gram, kitty, Ghostty, and zsh (oh-my-zsh), 
 | `themes/vscode/skogen-color-theme.json` | generated |
 | `themes/zed/skogen.json` | generated |
 | `themes/gram/skogen.json` | generated |
+| `themes/flow/skogen.json` | generated |
 | `themes/kitty/skogen.conf` | generated |
 | `themes/ghostty/Skogen` | generated |
 | `demo/palette.css`, `demo/index.html` | generated |
@@ -36,6 +38,7 @@ The zsh theme uses named ANSI colors (`black`, `blue`, `red`, `green`, `yellow`)
 - `mise run demo` opens `demo/index.html`. Shiki renders `demo/samples/*` with VS Code's own grammars and the generated theme, so the code blocks show the real token colors.
 - The tests also fail if a Zed style key is not in the property list of `schemas/zed-theme-v0.2.0.json`, or if any tool gets a palette color that is not `#rrggbb` or `#rrggbbaa`. Zed's own schema accepts unknown keys and any color string, so a schema validator would catch neither. Test fixtures shared by several test files are in `test/fixtures.gleam`.
 - In Zed, copy or link `themes/zed/skogen.json` into `~/.config/zed/themes/` and pick Skogen in **theme selector: toggle**. For Gram, do the same with `themes/gram/skogen.json` and `~/.config/gram/themes/`.
+- In Flow, link `themes/flow/skogen.json` into `~/.config/flow/themes/`, restart Flow, and pick `skogen` in **Change color theme** (ctrl+t). Flow rejects the whole file on an unknown key, a missing required key, or a color that is not `#rrggbb` (alpha goes in its own field). `test/flow_test.gleam` checks the output against a copy of the key list in `src/tui/CustomTheme.zig` in `neurocyte/flow`. When Flow adds or removes a key, update that copy by hand.
 - In VS Code, F5 opens an Extension Development Host with the theme. **Developer: Inspect Editor Tokens and Scopes** shows the scope of any token.
 - `scripts/test_colors.sh` prints the ANSI 16-color grid in the current terminal.
 

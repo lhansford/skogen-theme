@@ -1,4 +1,45 @@
-import skogen/types.{Ansi, Player, Status, Syntax, ZedRoles}
+import skogen/types.{Ansi, FlowRoles, Player, Status, Syntax, ZedRoles}
+
+pub const flow =
+  FlowRoles(
+    syntax: syntax,
+    bg: "#f00001",
+    fg: "#f00002",
+    text_muted: "#f00003",
+    border: "#f00004",
+    cursor: "#f00005",
+    cursor_text: "#f00006",
+    active_line_bg: "#f00007",
+    search_match_bg: "#f0000880",
+    selection_bg: "#f00009",
+    selection_fg: "#f0000a",
+    invisible: "#f0000b",
+    error: "#f0000c",
+    warning: "#f0000d",
+    info: "#f0000e",
+    hint: "#f0000f",
+    line_number: "#f00010",
+    active_line_number: "#f00011",
+    created: "#f00012",
+    modified: "#f00013",
+    deleted: "#f00014",
+    diff_inserted_bg: "#f00015",
+    diff_removed_bg: "#f00016",
+    diff_inserted_text_bg: "#f00017",
+    diff_removed_text_bg: "#f00018",
+    surface_bg: "#f00019",
+    elevated_surface_bg: "#f0001a",
+    element_hover: "#f0001b",
+    element_active: "#f0001c",
+    scrollbar_thumb_bg: "#f0001d",
+    scrollbar_thumb_hover_bg: "#f0001e",
+    scrollbar_track_bg: "#f0001f",
+    input_bg: "#f00020",
+    tab_bar_bg: "#f00021",
+    tab_active_bg: "#f00022",
+    tab_inactive_bg: "#f00023",
+    tab_selected_bg: "#f00024",
+  )
 
 pub const zed =
   ZedRoles(

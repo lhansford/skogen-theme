@@ -1,5 +1,6 @@
 import skogen/types.{
-  Ansi, GhosttyRoles, KittyRoles, Player, Status, Syntax, VscodeRoles, ZedRoles,
+  Ansi, FlowRoles, GhosttyRoles, KittyRoles, Player, Status, Syntax, VscodeRoles,
+  ZedRoles,
 }
 
 pub const background = "#2a2a26"
@@ -192,6 +193,47 @@ pub const vscode =
   VscodeRoles(bg: bg, fg: fg, syntax: syntax, badge: bright_orange)
 
 pub const gram = zed
+
+pub const flow =
+  FlowRoles(
+    syntax: syntax,
+    bg: bg,
+    fg: fg,
+    text_muted: placeholder,
+    border: placeholder,
+    cursor: cursor,
+    cursor_text: cursor_text,
+    active_line_bg: placeholder,
+    search_match_bg: search_match_bg,
+    selection_bg: selection_bg,
+    selection_fg: selection_fg,
+    invisible: placeholder,
+    error: placeholder,
+    warning: placeholder,
+    info: placeholder,
+    hint: placeholder,
+    line_number: placeholder,
+    active_line_number: placeholder,
+    created: placeholder,
+    modified: placeholder,
+    deleted: placeholder,
+    diff_inserted_bg: placeholder,
+    diff_removed_bg: placeholder,
+    diff_inserted_text_bg: placeholder,
+    diff_removed_text_bg: placeholder,
+    surface_bg: placeholder,
+    elevated_surface_bg: placeholder,
+    element_hover: placeholder,
+    element_active: placeholder,
+    scrollbar_thumb_bg: placeholder,
+    scrollbar_thumb_hover_bg: placeholder,
+    scrollbar_track_bg: placeholder,
+    input_bg: placeholder,
+    tab_bar_bg: tab_bar_bg,
+    tab_active_bg: tab_active_bg,
+    tab_inactive_bg: tab_inactive_bg,
+    tab_selected_bg: placeholder,
+  )
 
 pub const zed_format = [#("Zed", zed), #("Gram", gram)]
 

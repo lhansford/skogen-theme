@@ -148,6 +148,48 @@ pub type GhosttyRoles {
   )
 }
 
+pub type FlowRoles {
+  FlowRoles(
+    syntax: Syntax,
+    bg: String,
+    fg: String,
+    text_muted: String,
+    border: String,
+    cursor: String,
+    cursor_text: String,
+    active_line_bg: String,
+    search_match_bg: String,
+    selection_bg: String,
+    selection_fg: String,
+    invisible: String,
+    error: String,
+    warning: String,
+    info: String,
+    hint: String,
+    line_number: String,
+    active_line_number: String,
+    created: String,
+    modified: String,
+    deleted: String,
+    diff_inserted_bg: String,
+    diff_removed_bg: String,
+    diff_inserted_text_bg: String,
+    diff_removed_text_bg: String,
+    surface_bg: String,
+    elevated_surface_bg: String,
+    element_hover: String,
+    element_active: String,
+    scrollbar_thumb_bg: String,
+    scrollbar_thumb_hover_bg: String,
+    scrollbar_track_bg: String,
+    input_bg: String,
+    tab_bar_bg: String,
+    tab_active_bg: String,
+    tab_inactive_bg: String,
+    tab_selected_bg: String,
+  )
+}
+
 pub type Ansi {
   Ansi(
     black: String,
