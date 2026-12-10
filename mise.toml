@@ -1,8 +1,9 @@
 [tools]
 gleam = "latest"
+uv = "latest"
 
 [tasks.build]
-description = "Generate the themes and the demo from src/skogen/palette.gleam"
+description = "Generate the themes and the demo from src/skogen/colors.gleam and src/skogen/palette.gleam"
 run = "gleam run"
 
 [tasks.test]
@@ -13,6 +14,10 @@ run = "gleam test"
 description = "Build the VS Code .vsix into dist/"
 depends = ["build"]
 run = "mkdir -p dist && npx @vscode/vsce package --out dist/"
+
+[tasks.sources]
+description = "Mark the source pixel of each palette color in the source photos"
+run = "uv run scripts/mark_sources.py"
 
 [tasks.demo]
 run = "open ./demo/index.html"

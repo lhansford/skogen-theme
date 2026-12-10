@@ -27,6 +27,7 @@ pub fn page(
   k: KittyRoles,
   g: GhosttyRoles,
   a: Ansi,
+  photos: List(String),
 ) -> String {
   template
   |> string.replace(
@@ -37,6 +38,17 @@ pub fn page(
   |> string.replace("<!-- ui-swatches -->", swatches(ui_roles(v, k, g)))
   |> string.replace("<!-- ansi-swatches -->", ansi_swatches(a))
   |> string.replace("<!-- code-blocks -->", code_blocks)
+  |> string.replace("<!-- source-photos -->", photo_tags(photos))
+}
+
+fn photo_tags(names: List(String)) -> String {
+  names
+  |> list.map(fn(name) {
+    "      <img src=\"../docs/images/"
+    <> name
+    <> "\" alt=\"Source photo with the palette colors it holds marked\" loading=\"lazy\">"
+  })
+  |> string.join("\n")
 }
 
 pub fn samples_json() -> String {

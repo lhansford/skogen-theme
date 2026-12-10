@@ -310,3 +310,13 @@ code {
   background: var(--selection-bg);
   color: var(--selection-fg);
 }
+
+.source-photos {
+  display: grid;
+  gap: 1rem;
+}
+
+.source-photos img {
+  width: 100%;
+  border-radius: 4px;
+}
