@@ -4,6 +4,7 @@ import gleam/list
 import gleam/string
 import simplifile
 import skogen/colors
+import skogen/credits
 import skogen/demo
 import skogen/ghostty
 import skogen/kitty
@@ -29,6 +30,7 @@ pub fn main() -> Nil {
     "demo/palette.css",
     demo.css(palette.vscode, palette.kitty, palette.ansi),
   )
+  write_file("source-photos/CREDITS.md", credits.markdown())
   outputs
   |> list.map(fn(output) { #(output.name, output.report_pairs) })
   |> report.lines(colors.placeholder)

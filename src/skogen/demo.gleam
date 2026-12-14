@@ -4,6 +4,7 @@ import gleam/list
 import gleam/string
 import simplifile
 import skogen/ansi
+import skogen/credits.{type Credit}
 import skogen/meta
 import skogen/syntax
 import skogen/types.{
@@ -44,11 +45,31 @@ pub fn page(
 fn photo_tags(names: List(String)) -> String {
   names
   |> list.map(fn(name) {
-    "      <img src=\"../docs/images/"
-    <> name
-    <> "\" alt=\"Source photo with the palette colors it holds marked\" loading=\"lazy\">"
+    let img =
+      "<img src=\"../docs/images/"
+      <> name
+      <> "\" alt=\"Source photo with the palette colors it holds marked\" loading=\"lazy\">"
+    let caption = case credits.find(string.replace(name, ".webp", "")) {
+      Ok(credit) -> [figcaption(credit)]
+      Error(Nil) -> []
+    }
+    ["      <figure>", "        " <> img, ..caption]
+    |> list.append(["      </figure>"])
+    |> string.join("\n")
   })
   |> string.join("\n")
+}
+
+fn figcaption(credit: Credit) -> String {
+  "        <figcaption>Photo by "
+  <> link(credit.author_url, credit.author)
+  <> " on "
+  <> link(credit.photo_url, credit.site)
+  <> "</figcaption>"
+}
+
+fn link(url: String, text: String) -> String {
+  "<a href=\"" <> string.replace(url, "&", "&amp;") <> "\">" <> text <> "</a>"
 }
 
 pub fn samples_json() -> String {
