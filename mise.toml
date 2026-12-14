@@ -19,5 +19,9 @@ run = "mkdir -p dist && npx @vscode/vsce package --out dist/"
 description = "Mark the source pixel of each palette color in the source photos"
 run = "uv run scripts/mark_sources.py"
 
+[tasks.suggest]
+description = "Suggest source-photo colors for the placeholder palette colors, in tmp/suggestions.html"
+run = "uv run scripts/suggest_colors.py"
+
 [tasks.demo]
 run = "open ./demo/index.html"
