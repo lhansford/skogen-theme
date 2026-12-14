@@ -32,6 +32,14 @@ _Avoid_: Faint color, muted color
 A deliberately wrong color given to a role that has no chosen palette color yet, so it is easy to see.
 _Avoid_: Default, TODO color
 
+**Source photo**:
+A photo that palette colors were picked from.
+_Avoid_: Colour source, reference image, sample
+
+**Source pixel**:
+A pixel in a source photo whose value is exactly a palette color.
+_Avoid_: Sample point, pick
+
 **Theme**:
 The generated file that one tool reads to show Skogen.
 _Avoid_: Color scheme, config

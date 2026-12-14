@@ -3,6 +3,7 @@ import gleam/json.{type Json}
 import gleam/list
 import gleam/string
 import simplifile
+import skogen/colors
 import skogen/demo
 import skogen/ghostty
 import skogen/kitty
@@ -30,7 +31,7 @@ pub fn main() -> Nil {
   )
   outputs
   |> list.map(fn(output) { #(output.name, output.report_pairs) })
-  |> report.lines(palette.placeholder)
+  |> report.lines(colors.placeholder)
   |> list.each(io.println)
 
   let assert Ok(template) = simplifile.read("demo/template.html")
@@ -42,8 +43,16 @@ pub fn main() -> Nil {
     palette.kitty,
     palette.ghostty,
     palette.ansi,
+    source_photos(),
   )
   |> write_file("demo/index.html", _)
+}
+
+fn source_photos() -> List(String) {
+  let assert Ok(names) = simplifile.read_directory("docs/images")
+  names
+  |> list.filter(string.ends_with(_, ".webp"))
+  |> list.sort(string.compare)
 }
 
 fn outputs(vscode_theme: String) -> List(Output) {

@@ -2,9 +2,9 @@
   "name": "Skogen",
   "type": "dark",
   "colors": {
-    "editor.background": "#2a2a26",
+    "editor.background": "#292824",
     "editor.foreground": "#d0d0d2",
-    "activityBarBadge.background": "#ff8445",
+    "activityBarBadge.background": "#fb8244",
     "sideBarTitle.foreground": "#d0d0d2"
   },
   "tokenColors": [
@@ -34,7 +34,7 @@
         "text.html.markdown"
       ],
       "settings": {
-        "foreground": "#a1a1a3"
+        "foreground": "#a2a2a4"
       }
     },
     {
@@ -50,7 +50,7 @@
         "string.unquoted"
       ],
       "settings": {
-        "foreground": "#4e683e"
+        "foreground": "#4e683d"
       }
     },
     {
@@ -59,7 +59,7 @@
         "constant.numeric"
       ],
       "settings": {
-        "foreground": "#ff7a7a"
+        "foreground": "#f88386"
       }
     },
     {
@@ -85,7 +85,7 @@
         "punctuation.definition.keyword"
       ],
       "settings": {
-        "foreground": "#d0883e"
+        "foreground": "#d1883d"
       }
     },
     {
@@ -98,7 +98,7 @@
         "variable"
       ],
       "settings": {
-        "foreground": "#7d9863"
+        "foreground": "#7d9862"
       }
     },
     {
@@ -111,7 +111,7 @@
         "source.ignore"
       ],
       "settings": {
-        "foreground": "#fff7d0"
+        "foreground": "#fff7cf"
       }
     },
     {
@@ -126,7 +126,7 @@
         "support.function"
       ],
       "settings": {
-        "foreground": "#ff8445"
+        "foreground": "#fb8244"
       }
     }
   ]
