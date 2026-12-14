@@ -2,6 +2,7 @@ import gleam/int
 import gleam/list
 import gleam/string
 import skogen/ansi
+import skogen/legibility
 import skogen/meta
 import skogen/types.{type Ansi, type KittyRoles}
 
@@ -58,6 +59,35 @@ fn settings(r: KittyRoles) -> List(#(String, String)) {
   ]
 }
 
+pub fn checks(a: Ansi) -> legibility.Checks {
+  legibility.Checks(
+    canvas: "background",
+    contrasts: list.flatten([
+      legibility.on(
+        ["foreground", "url_color"],
+        "background",
+        legibility.text_contrast,
+      ),
+      legibility.ansi_contrasts(a, ansi_key, "background"),
+      legibility.on(["cursor"], "background", legibility.ui_contrast),
+      legibility.text_pairs([
+        #("selection_foreground", "selection_background"),
+        #("cursor_text_color", "cursor"),
+        #("active_tab_foreground", "active_tab_background"),
+        #("inactive_tab_foreground", "inactive_tab_background"),
+        #("mark1_foreground", "mark1_background"),
+        #("mark2_foreground", "mark2_background"),
+        #("mark3_foreground", "mark3_background"),
+      ]),
+    ]),
+    groups: legibility.ansi_groups(a, ansi_key),
+  )
+}
+
 fn ansi_colors(a: Ansi) -> List(#(String, String)) {
-  ansi.pairs(a, fn(slot) { "color" <> int.to_string(slot.index) })
+  ansi.pairs(a, ansi_key)
+}
+
+fn ansi_key(slot: ansi.Slot) -> String {
+  "color" <> int.to_string(slot.index)
 }

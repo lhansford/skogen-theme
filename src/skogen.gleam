@@ -3,10 +3,11 @@ import gleam/json.{type Json}
 import gleam/list
 import gleam/string
 import simplifile
-import skogen/colors
+import skogen/credits
 import skogen/demo
 import skogen/ghostty
 import skogen/kitty
+import skogen/legibility
 import skogen/palette
 import skogen/report
 import skogen/vscode
@@ -18,6 +19,7 @@ type Output {
     path: String,
     text: String,
     report_pairs: List(#(String, String)),
+    checks: legibility.Checks,
   )
 }
 
@@ -29,9 +31,17 @@ pub fn main() -> Nil {
     "demo/palette.css",
     demo.css(palette.vscode, palette.kitty, palette.ansi),
   )
-  outputs
-  |> list.map(fn(output) { #(output.name, output.report_pairs) })
-  |> report.lines(colors.placeholder)
+  write_file("source-photos/CREDITS.md", credits.markdown())
+  list.append(
+    report.lines(
+      list.map(outputs, fn(output) { #(output.name, output.report_pairs) }),
+    ),
+    legibility.lines(
+      list.map(outputs, fn(output) {
+        #(output.name, output.report_pairs, output.checks)
+      }),
+    ),
+  )
   |> list.each(io.println)
 
   let assert Ok(template) = simplifile.read("demo/template.html")
@@ -65,6 +75,7 @@ fn outputs(vscode_theme: String) -> List(Output) {
         path: "themes/" <> string.lowercase(name) <> "/skogen.json",
         text: json_text(zed.theme(roles, a)),
         report_pairs: zed.report_pairs(roles, a),
+        checks: zed.checks(roles, a),
       )
     })
   list.flatten([
@@ -74,6 +85,7 @@ fn outputs(vscode_theme: String) -> List(Output) {
         path: "themes/vscode/skogen-color-theme.json",
         text: vscode_theme,
         report_pairs: vscode.report_pairs(palette.vscode),
+        checks: vscode.checks(palette.vscode),
       ),
     ],
     zed_outputs,
@@ -83,12 +95,14 @@ fn outputs(vscode_theme: String) -> List(Output) {
         path: "themes/kitty/skogen.conf",
         text: kitty.theme(palette.kitty, a),
         report_pairs: kitty.report_pairs(palette.kitty, a),
+        checks: kitty.checks(a),
       ),
       Output(
         name: "Ghostty",
         path: "themes/ghostty/Skogen",
         text: ghostty.theme(palette.ghostty, a),
         report_pairs: ghostty.report_pairs(palette.ghostty, a),
+        checks: ghostty.checks(a),
       ),
     ],
   ])

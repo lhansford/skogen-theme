@@ -43,6 +43,14 @@ pub fn is_bright(slot: Slot) -> Bool {
   slot.index >= 8
 }
 
+pub fn is_chromatic(slot: Slot) -> Bool {
+  slot.name != "black" && slot.name != "white"
+}
+
+pub fn is_text(slot: Slot) -> Bool {
+  slot.index != 0
+}
+
 pub fn pairs(a: Ansi, key: fn(Slot) -> String) -> List(#(String, String)) {
   list.map(slots(a), fn(slot) { #(key(slot), slot.value) })
 }

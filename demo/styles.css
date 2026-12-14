@@ -313,10 +313,21 @@ code {
 
 .source-photos {
   display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(max(20rem, calc((100% - 1rem) / 2)), 1fr));
   gap: 1rem;
+}
+
+.source-photos figure {
+  margin: 0;
 }
 
 .source-photos img {
   width: 100%;
   border-radius: 4px;
+}
+
+.source-photos figcaption {
+  margin-top: 0.25rem;
+  font-size: 0.75rem;
+  font-style: italic;
 }
