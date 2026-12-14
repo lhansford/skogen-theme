@@ -1,8 +1,8 @@
 import skogen/colors.{
   background, black, blue, bright_black, bright_blue, bright_cyan,
   bright_magenta, bright_orange, bright_red, bright_white, cream, cyan,
-  dark_green, green, grey, light_grey, magenta, orange, placeholder, red, salmon,
-  slate, white,
+  dark_green, green, grey, light_grey, magenta, orange, placeholder, red, slate,
+  white,
 }
 import skogen/types.{
   Ansi, GhosttyRoles, KittyRoles, Player, Status, Syntax, VscodeRoles, ZedRoles,
@@ -26,7 +26,7 @@ pub const primitive = bright_orange
 
 pub const type_ = cream
 
-pub const number = salmon
+pub const number = bright_red
 
 pub const punctuation = light_grey
 

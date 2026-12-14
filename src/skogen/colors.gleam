@@ -19,13 +19,11 @@ pub const bright_orange = "#fb8244"
 
 pub const cream = "#fff7cf"
 
-pub const salmon = "#f88386"
+pub const red = "#c35240"
 
-pub const red = placeholder
+pub const bright_red = "#f88386"
 
-pub const bright_red = placeholder
-
-pub const blue = placeholder
+pub const blue = "#7893ae"
 
 pub const bright_blue = "#72d8fd"
 
