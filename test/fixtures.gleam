@@ -1,4 +1,6 @@
-import skogen/types.{Ansi, Player, Status, Syntax, ZedRoles}
+import skogen/types.{
+  Ansi, GhosttyRoles, KittyRoles, Player, Status, Syntax, VscodeRoles, ZedRoles,
+}
 
 pub const zed =
   ZedRoles(
@@ -112,4 +114,60 @@ pub const ansi =
     dim_magenta: "#a00015",
     dim_cyan: "#a00016",
     dim_white: "#a00017",
+  )
+
+pub const dim_colors = [
+  "#a00010", "#a00011", "#a00012", "#a00013", "#a00014", "#a00015", "#a00016",
+  "#a00017",
+]
+
+pub const vscode =
+  VscodeRoles(bg: "#000001", fg: "#000002", syntax:, badge: "#000011")
+
+pub const kitty =
+  KittyRoles(
+    bg: "#000001",
+    fg: "#000002",
+    selection_bg: "#00000c",
+    selection_fg: "#00000d",
+    cursor: "#00000e",
+    cursor_text: "#00000f",
+    url: "#000010",
+    titlebar_bg: "#000019",
+    border_active: "#00001b",
+    border_inactive: "#00001c",
+    border_bell: "#00001d",
+    tab_active_bg: "#00001e",
+    tab_active_fg: "#00001f",
+    tab_inactive_bg: "#000020",
+    tab_inactive_fg: "#000021",
+    tab_bar_bg: "#000022",
+    tab_bar_margin: "#000023",
+    mark1_bg: "#000024",
+    mark1_fg: "#000025",
+    mark2_bg: "#000026",
+    mark2_fg: "#000027",
+    mark3_bg: "#000028",
+    mark3_fg: "#000029",
+    visual_bell: "#00002a",
+    cursor_trail: "#00002b",
+  )
+
+pub const ghostty =
+  GhosttyRoles(
+    bg: "#000001",
+    fg: "#000002",
+    selection_bg: "#00000c",
+    selection_fg: "#00000d",
+    cursor: "#00000e",
+    cursor_text: "#00000f",
+    bold: "#000012",
+    split_divider: "#000013",
+    unfocused_split_fill: "#000014",
+    search_match_bg: "#000015",
+    search_match_fg: "#000016",
+    search_selected_bg: "#000017",
+    search_selected_fg: "#000018",
+    titlebar_bg: "#000019",
+    titlebar_fg: "#00001a",
   )

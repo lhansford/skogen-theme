@@ -5,12 +5,12 @@
   --comment: #515b62;
   --constant: #a1a1a3;
   --string: #4e683e;
+  --variable: #7d9863;
+  --keyword: #d0883e;
+  --primitive: #ff8445;
+  --type: #fff7d0;
   --number: #ff7a7a;
   --punctuation: #d0d0d2;
-  --keyword: #d0883e;
-  --variable: #7d9863;
-  --type: #fff7d0;
-  --primitive: #ff8445;
   --selection-bg: #fff7d0;
   --selection-fg: #2a2a26;
   --cursor: #4e683e;

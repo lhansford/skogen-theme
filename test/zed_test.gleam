@@ -247,7 +247,7 @@ pub fn every_ui_role_fills_at_least_one_key_test() {
   })
 }
 
-pub fn report_pairs_cover_players_accent_and_syntax_test() {
+pub fn pairs_cover_players_accent_and_syntax_test() {
   let pairs = zed.report_pairs(roles, ansi)
   assert list.contains(pairs, #("players.selection", "#d00003"))
   assert list.contains(pairs, #("accents", "#b0002f"))

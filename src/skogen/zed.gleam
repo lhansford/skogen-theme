@@ -2,6 +2,8 @@ import gleam/json.{type Json}
 import gleam/list
 import skogen/ansi
 import skogen/captures
+import skogen/meta
+import skogen/pairs
 import skogen/types.{type Ansi, type Status, type ZedRoles}
 
 pub fn style_pairs(r: ZedRoles, a: Ansi) -> List(#(String, String)) {
@@ -12,10 +14,7 @@ pub fn style_pairs(r: ZedRoles, a: Ansi) -> List(#(String, String)) {
         False -> "terminal.ansi." <> slot.name
       }
     })
-  let dim =
-    list.map(ansi.dims(a), fn(pair) {
-      #("terminal.ansi.dim_" <> pair.0, pair.1)
-    })
+  let dim = pairs.prefixed(ansi.dims(a), "terminal.ansi.dim_")
   list.flatten([
     [
       #("background", r.bg),
@@ -134,11 +133,11 @@ fn player_pairs(r: ZedRoles) -> List(#(String, String)) {
 pub fn report_pairs(r: ZedRoles, a: Ansi) -> List(#(String, String)) {
   list.flatten([
     style_pairs(r, a),
-    list.map(player_pairs(r), fn(pair) { #("players." <> pair.0, pair.1) }),
+    pairs.prefixed(player_pairs(r), "players."),
     [#("accents", r.accent)],
-    list.map(captures.colors(r.syntax), fn(pair) {
-      #("syntax." <> pair.0, { pair.1 }.color)
-    }),
+    captures.colors(r.syntax)
+      |> list.map(fn(pair) { #(pair.0, { pair.1 }.color) })
+      |> pairs.prefixed("syntax."),
   ])
 }
 
@@ -157,13 +156,13 @@ pub fn theme(r: ZedRoles, a: Ansi) -> Json {
     ])
   json.object([
     #("$schema", json.string("https://zed.dev/schema/themes/v0.2.0.json")),
-    #("name", json.string("Skogen")),
-    #("author", json.string("Luke Hansford")),
+    #("name", json.string(meta.name)),
+    #("author", json.string(meta.author)),
     #(
       "themes",
       json.preprocessed_array([
         json.object([
-          #("name", json.string("Skogen")),
+          #("name", json.string(meta.name)),
           #("appearance", json.string("dark")),
           #("style", json.object(style)),
         ]),
