@@ -1,5 +1,6 @@
 import gleam/json.{type Json}
 import gleam/list
+import skogen/legibility
 import skogen/meta
 import skogen/pairs
 import skogen/types.{type VscodeRoles}
@@ -14,6 +15,19 @@ pub fn report_pairs(r: VscodeRoles) -> List(#(String, String)) {
     token_rules(r)
       |> list.map(fn(rule) { #(rule.name, rule.color) })
       |> pairs.prefixed("tokenColors."),
+  )
+}
+
+pub fn checks(r: VscodeRoles) -> legibility.Checks {
+  let tokens = legibility.keys_with_prefix(report_pairs(r), "tokenColors.")
+  legibility.Checks(
+    canvas: "editor.background",
+    contrasts: legibility.on(
+      ["editor.foreground", ..tokens],
+      "editor.background",
+      legibility.text_contrast,
+    ),
+    groups: [legibility.Group("syntax", tokens)],
   )
 }
 

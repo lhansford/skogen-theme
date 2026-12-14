@@ -2,18 +2,13 @@ import gleam/json.{type Json}
 import gleam/list
 import skogen/ansi
 import skogen/captures
+import skogen/legibility
 import skogen/meta
 import skogen/pairs
 import skogen/types.{type Ansi, type Status, type ZedRoles}
 
 pub fn style_pairs(r: ZedRoles, a: Ansi) -> List(#(String, String)) {
-  let terminal =
-    ansi.pairs(a, fn(slot) {
-      case ansi.is_bright(slot) {
-        True -> "terminal.ansi.bright_" <> slot.name
-        False -> "terminal.ansi." <> slot.name
-      }
-    })
+  let terminal = ansi.pairs(a, terminal_key)
   let dim = pairs.prefixed(ansi.dims(a), "terminal.ansi.dim_")
   list.flatten([
     [
@@ -101,6 +96,54 @@ pub fn style_pairs(r: ZedRoles, a: Ansi) -> List(#(String, String)) {
       ]
     }),
   ])
+}
+
+fn terminal_key(slot: ansi.Slot) -> String {
+  case ansi.is_bright(slot) {
+    True -> "terminal.ansi.bright_" <> slot.name
+    False -> "terminal.ansi." <> slot.name
+  }
+}
+
+pub fn checks(r: ZedRoles, a: Ansi) -> legibility.Checks {
+  let diagnostics = ["error", "warning", "info", "hint", "success"]
+  let git = ["created", "deleted", "modified", "conflict", "renamed"]
+  let text = [
+    "editor.foreground",
+    "text.muted",
+    "text.placeholder",
+    "text.accent",
+    "editor.line_number",
+    "editor.active_line_number",
+    ..legibility.keys_with_prefix(report_pairs(r, a), "syntax.")
+  ]
+  legibility.Checks(
+    canvas: "editor.background",
+    contrasts: list.flatten([
+      legibility.on(text, "editor.background", legibility.text_contrast),
+      legibility.on(
+        ["editor.foreground"],
+        "players.selection",
+        legibility.text_contrast,
+      ),
+      legibility.on(
+        ["players.cursor", ..list.append(diagnostics, git)],
+        "editor.background",
+        legibility.ui_contrast,
+      ),
+      legibility.ansi_contrasts(a, terminal_key, "terminal.background"),
+    ]),
+    groups: [
+      legibility.Group("syntax", [
+        "syntax.comment", "syntax.constant", "syntax.string", "syntax.variable",
+        "syntax.keyword", "syntax.type.builtin", "syntax.type", "syntax.number",
+        "syntax.punctuation",
+      ]),
+      legibility.Group("diagnostics", diagnostics),
+      legibility.Group("git", git),
+      ..legibility.ansi_groups(a, terminal_key)
+    ],
+  )
 }
 
 pub fn statuses(r: ZedRoles) -> List(#(String, Status)) {

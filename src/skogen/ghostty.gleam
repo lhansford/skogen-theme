@@ -2,6 +2,7 @@ import gleam/int
 import gleam/list
 import gleam/string
 import skogen/ansi
+import skogen/legibility
 import skogen/meta
 import skogen/types.{type Ansi, type GhosttyRoles}
 
@@ -40,6 +41,33 @@ fn settings(r: GhosttyRoles) -> List(#(String, String)) {
   ]
 }
 
+pub fn checks(a: Ansi) -> legibility.Checks {
+  legibility.Checks(
+    canvas: "background",
+    contrasts: list.flatten([
+      legibility.on(
+        ["foreground", "bold-color"],
+        "background",
+        legibility.text_contrast,
+      ),
+      legibility.ansi_contrasts(a, ansi_key, "background"),
+      legibility.on(["cursor-color"], "background", legibility.ui_contrast),
+      legibility.text_pairs([
+        #("selection-foreground", "selection-background"),
+        #("cursor-text", "cursor-color"),
+        #("search-foreground", "search-background"),
+        #("search-selected-foreground", "search-selected-background"),
+        #("window-titlebar-foreground", "window-titlebar-background"),
+      ]),
+    ]),
+    groups: legibility.ansi_groups(a, ansi_key),
+  )
+}
+
 fn ansi_pairs(a: Ansi) -> List(#(String, String)) {
-  ansi.pairs(a, fn(slot) { "palette " <> int.to_string(slot.index) })
+  ansi.pairs(a, ansi_key)
+}
+
+fn ansi_key(slot: ansi.Slot) -> String {
+  "palette " <> int.to_string(slot.index)
 }
