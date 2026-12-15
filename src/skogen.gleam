@@ -3,13 +3,16 @@ import gleam/json.{type Json}
 import gleam/list
 import gleam/string
 import simplifile
+import skogen/ansi
 import skogen/credits
 import skogen/demo
 import skogen/ghostty
+import skogen/harmony
 import skogen/kitty
 import skogen/legibility
 import skogen/palette
 import skogen/report
+import skogen/syntax
 import skogen/vscode
 import skogen/zed
 
@@ -42,6 +45,7 @@ pub fn main() -> Nil {
       }),
     ),
   )
+  |> list.append(harmony.lines(harmony_findings()))
   |> list.each(io.println)
 
   let assert Ok(template) = simplifile.read("demo/template.html")
@@ -56,6 +60,26 @@ pub fn main() -> Nil {
     source_photos(),
   )
   |> write_file("demo/index.html", _)
+}
+
+fn harmony_findings() -> List(harmony.Finding) {
+  let ansi_colors =
+    ansi.slots(palette.ansi)
+    |> list.filter(ansi.is_chromatic)
+    |> list.map(fn(slot) {
+      let prefix = case ansi.is_bright(slot) {
+        True -> "ansi bright "
+        False -> "ansi "
+      }
+      #(prefix <> slot.name, slot.value)
+    })
+  let syntax_colors = syntax.pairs(palette.syntax)
+  harmony.findings(syntax_colors, list.append(syntax_colors, ansi_colors), [
+    #("background", palette.bg),
+    #("panel", palette.zed.surface_bg),
+    #("elevated surface", palette.zed.elevated_surface_bg),
+    #("selection", palette.selection_bg),
+  ])
 }
 
 fn source_photos() -> List(String) {

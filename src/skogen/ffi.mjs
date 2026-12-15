@@ -1,5 +1,9 @@
 import { codeToHtml } from "shiki";
 
+export function atan2(y, x) {
+  return Math.atan2(y, x);
+}
+
 export function prettyJson(json) {
   return JSON.stringify(JSON.parse(json), null, 2) + "\n";
 }

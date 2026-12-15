@@ -65,3 +65,16 @@ pub fn deuteranopia_brings_red_and_green_closer_test() {
   assert color.difference(red, green, Deuteranopia)
     <. color.difference(red, green, Typical) /. 2.0
 }
+
+pub fn oklch_of_white_is_full_lightness_and_no_chroma_test() {
+  let #(l, c, _) = color.oklch(parse("#ffffff"))
+  assert close(l, 1.0)
+  assert close(c, 0.0)
+}
+
+pub fn oklch_of_red_matches_known_values_test() {
+  let #(l, c, h) = color.oklch(parse("#ff0000"))
+  assert close(l, 0.628)
+  assert close(c, 0.258)
+  assert float.loosely_equals(h, 29.23, tolerating: 0.1)
+}
