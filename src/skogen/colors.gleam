@@ -27,13 +27,13 @@ pub const blue = "#7893ae"
 
 pub const bright_blue = "#72d8fd"
 
-pub const magenta = placeholder
+pub const magenta = "#c76d7f"
 
-pub const cyan = placeholder
+pub const cyan = "#73968d"
 
-pub const bright_cyan = placeholder
+pub const bright_cyan = "#9ec0b3"
 
-pub const bright_magenta = placeholder
+pub const bright_magenta = "#fa9fa8"
 
 pub const black = "#060805"
 
