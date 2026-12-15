@@ -141,6 +141,22 @@ fn transform(
   Rgb(r: apply(row_r), g: apply(row_g), b: apply(row_b))
 }
 
+pub fn oklch(c: Rgb) -> #(Float, Float, Float) {
+  let #(l, a, b) = oklab(c)
+  let chroma = float.square_root(square(a) +. square(b)) |> result.unwrap(0.0)
+  let degrees = atan2(b, a) *. 180.0 /. pi
+  let hue = case degrees <. 0.0 {
+    True -> degrees +. 360.0
+    False -> degrees
+  }
+  #(l, chroma, hue)
+}
+
+const pi = 3.141592653589793
+
+@external(javascript, "./ffi.mjs", "atan2")
+fn atan2(y: Float, x: Float) -> Float
+
 fn oklab(c: Rgb) -> #(Float, Float, Float) {
   let l =
     cube_root(0.4122214708 *. c.r +. 0.5363325363 *. c.g +. 0.0514459929 *. c.b)
