@@ -13,7 +13,7 @@ import skogen/types.{
 
 pub fn css(v: VscodeRoles, k: KittyRoles, a: Ansi) -> String {
   let lines =
-    list.append(role_vars(v, k), ansi.pairs(a, css_var))
+    list.flatten([role_vars(v, k), ansi.pairs(a, css_var), dim_vars(a)])
     |> list.map(fn(pair) { "  --" <> pair.0 <> ": " <> pair.1 <> ";" })
   ["/* " <> meta.generated_note <> " */", ":root {", ..lines]
   |> list.append(["}"])
@@ -37,7 +37,7 @@ pub fn page(
   )
   |> string.replace("<!-- swatches -->", swatches(syntax_roles(v)))
   |> string.replace("<!-- ui-swatches -->", swatches(ui_roles(v, k, g)))
-  |> string.replace("<!-- ansi-swatches -->", ansi_swatches(a))
+  |> string.replace("<!-- ansi-swatches -->", ansi_swatches(a, v.bg))
   |> string.replace("<!-- code-blocks -->", code_blocks)
   |> string.replace("<!-- source-photos -->", photo_tags(photos))
 }
@@ -91,6 +91,10 @@ fn css_var(slot: ansi.Slot) -> String {
     True -> "ansi-" <> slot.name <> "-bright"
     False -> "ansi-" <> slot.name
   }
+}
+
+fn dim_vars(a: Ansi) -> List(#(String, String)) {
+  list.map(ansi.dims(a), fn(dim) { #("ansi-" <> dim.0 <> "-dim", dim.1) })
 }
 
 fn slot_label(slot: ansi.Slot) -> String {
@@ -181,29 +185,53 @@ fn swatches(roles: List(#(String, String))) -> String {
   |> string.join("\n")
 }
 
-fn ansi_swatches(a: Ansi) -> String {
-  ansi.slots(a)
-  |> list.map(fn(slot) {
+fn ansi_swatches(a: Ansi, bg: String) -> String {
+  let slots =
+    list.map(ansi.slots(a), fn(slot) {
+      #(css_var(slot), slot_label(slot), slot.value)
+    })
+  let dims =
+    list.map(ansi.dims(a), fn(dim) {
+      #("ansi-" <> dim.0 <> "-dim", "Dim " <> string.capitalise(dim.0), dim.1)
+    })
+  list.append(slots, dims)
+  |> list.map(fn(swatch) {
+    let #(var, label, hex) = swatch
     "      <div class=\"ansi-swatch\" style=\"background:var(--"
-    <> css_var(slot)
+    <> var
     <> ");color:"
-    <> text_on(slot.value)
+    <> text_on(hex, bg)
     <> "\">"
-    <> slot_label(slot)
+    <> label
     <> "<br>"
-    <> slot.value
+    <> hex
     <> "</div>"
   })
   |> string.join("\n")
 }
 
-fn text_on(hex: String) -> String {
-  let channel = fn(start) {
-    let assert Ok(value) = int.base_parse(string.slice(hex, start, 2), 16)
-    value
+fn text_on(hex: String, bg: String) -> String {
+  let assert [r, g, b, ..rest] = channels(hex)
+  let assert [under_r, under_g, under_b, ..] = channels(bg)
+  let alpha = case rest {
+    [alpha] -> alpha
+    _ -> 255
   }
-  case channel(1) * 299 + channel(3) * 587 + channel(5) * 114 < 128_000 {
+  let mix = fn(c, under) { { c * alpha + under * { 255 - alpha } } / 255 }
+  case
+    mix(r, under_r) * 299 + mix(g, under_g) * 587 + mix(b, under_b) * 114
+    < 128_000
+  {
     True -> "var(--fg)"
     False -> "var(--bg)"
   }
+}
+
+fn channels(hex: String) -> List(Int) {
+  [1, 3, 5, 7]
+  |> list.filter(fn(start) { start < string.length(hex) })
+  |> list.map(fn(start) {
+    let assert Ok(value) = int.base_parse(string.slice(hex, start, 2), 16)
+    value
+  })
 }

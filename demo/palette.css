@@ -32,4 +32,12 @@
   --ansi-magenta-bright: #fa9fa8;
   --ansi-cyan-bright: #9ec0b3;
   --ansi-white-bright: #f9fdff;
+  --ansi-black-dim: #06080599;
+  --ansi-red-dim: #c3524099;
+  --ansi-green-dim: #7d986299;
+  --ansi-yellow-dim: #d1883d99;
+  --ansi-blue-dim: #7893ae99;
+  --ansi-magenta-dim: #c76d7f99;
+  --ansi-cyan-dim: #73968d99;
+  --ansi-white-dim: #dddddd99;
 }

@@ -48,6 +48,8 @@ pub const tab_inactive_bg = placeholder
 
 pub const search_match_bg = placeholder
 
+pub const dim_alpha = "99"
+
 const unset_status = Status(placeholder, placeholder, placeholder)
 
 pub const syntax =
@@ -113,7 +115,8 @@ pub const zed =
     scrollbar_track_bg: placeholder,
     scrollbar_track_border: placeholder,
     terminal_bright_fg: placeholder,
-    terminal_dim_fg: placeholder,
+    terminal_dim_fg: fg
+    <> dim_alpha,
     error: unset_status,
     warning: unset_status,
     info: unset_status,
@@ -210,12 +213,20 @@ pub const ansi =
     bright_magenta: bright_magenta,
     bright_cyan: bright_cyan,
     bright_white: bright_white,
-    dim_black: placeholder,
-    dim_red: placeholder,
-    dim_green: placeholder,
-    dim_yellow: placeholder,
-    dim_blue: placeholder,
-    dim_magenta: placeholder,
-    dim_cyan: placeholder,
-    dim_white: placeholder,
+    dim_black: black
+    <> dim_alpha,
+    dim_red: red
+    <> dim_alpha,
+    dim_green: green
+    <> dim_alpha,
+    dim_yellow: orange
+    <> dim_alpha,
+    dim_blue: blue
+    <> dim_alpha,
+    dim_magenta: magenta
+    <> dim_alpha,
+    dim_cyan: cyan
+    <> dim_alpha,
+    dim_white: white
+    <> dim_alpha,
   )
