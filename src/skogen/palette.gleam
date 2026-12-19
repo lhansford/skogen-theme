@@ -1,8 +1,8 @@
 import skogen/colors.{
-  background, black, blue, bright_black, bright_blue, bright_cyan,
+  background, black, blue, bright_blue, bright_cyan, bright_green,
   bright_magenta, bright_orange, bright_red, bright_white, cream, cyan,
-  dark_green, green, grey, light_grey, magenta, orange, placeholder, red, slate,
-  white,
+  dark_green, dark_grey, green, grey, light_grey, magenta, orange, placeholder,
+  red, slate, white,
 }
 import skogen/types.{
   Ansi, GhosttyRoles, KittyRoles, Player, Status, Syntax, VscodeRoles, ZedRoles,
@@ -202,9 +202,9 @@ pub const ansi =
     magenta: magenta,
     cyan: cyan,
     white: white,
-    bright_black: bright_black,
+    bright_black: dark_grey,
     bright_red: bright_red,
-    bright_green: dark_green,
+    bright_green: bright_green,
     bright_yellow: bright_orange,
     bright_blue: bright_blue,
     bright_magenta: bright_magenta,

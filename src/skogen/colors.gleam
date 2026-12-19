@@ -13,6 +13,8 @@ pub const dark_green = "#4e683d"
 
 pub const green = "#7d9862"
 
+pub const bright_green = "#cdd583"
+
 pub const orange = "#d1883d"
 
 pub const bright_orange = "#fb8244"
@@ -37,7 +39,7 @@ pub const bright_magenta = "#fa9fa8"
 
 pub const black = "#060805"
 
-pub const bright_black = "#72716d"
+pub const dark_grey = "#72716d"
 
 pub const white = "#dddddd"
 

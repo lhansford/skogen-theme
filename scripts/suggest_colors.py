@@ -158,7 +158,7 @@ def target(name):
     return Target(0, lightness, COLORFUL, ANY_HUE)
 
 
-def suggest(goal, pool, labs, avoid, count, fits):
+def suggest(goal, pool, labs, avoid, count, placeable):
     low, high = goal.lightness
     least, most = goal.chroma
     fits = []
@@ -180,7 +180,7 @@ def suggest(goal, pool, labs, avoid, count, fits):
         picks = []
         for _, rgb in sorted(bins.values(), reverse=True):
             others = avoid + [labs[p] for p in picks]
-            if all(math.dist(labs[rgb], other) >= MIN_DIFFERENCE for other in others) and fits(rgb):
+            if all(math.dist(labs[rgb], other) >= MIN_DIFFERENCE for other in others) and placeable(rgb):
                 picks.append(rgb)
                 if len(picks) == count:
                     return window, picks
