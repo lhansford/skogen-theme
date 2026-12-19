@@ -21,7 +21,7 @@ pub const cream = "#fff7cf"
 
 pub const red = "#c35240"
 
-pub const bright_red = "#f88386"
+pub const bright_red = "#f07b89"
 
 pub const blue = "#7893ae"
 

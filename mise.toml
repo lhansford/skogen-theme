@@ -20,7 +20,7 @@ description = "Mark the source pixel of each palette color in the source photos"
 run = "uv run scripts/mark_sources.py"
 
 [tasks.suggest]
-description = "Suggest source-photo colors for the placeholder palette colors, in tmp/suggestions.html"
+description = "Suggest source-photo colors for the placeholder palette colors (or, with --fix, colors that fix build findings), in tmp/suggestions.html"
 run = "uv run scripts/suggest_colors.py"
 
 [tasks.demo]

@@ -88,7 +88,7 @@
         "terminal.ansi.cyan": "#73968d",
         "terminal.ansi.white": "#dddddd",
         "terminal.ansi.bright_black": "#72716d",
-        "terminal.ansi.bright_red": "#f88386",
+        "terminal.ansi.bright_red": "#f07b89",
         "terminal.ansi.bright_green": "#4e683d",
         "terminal.ansi.bright_yellow": "#fb8244",
         "terminal.ansi.bright_blue": "#72d8fd",
@@ -194,7 +194,7 @@
             "color": "#a2a2a4"
           },
           "number": {
-            "color": "#f88386"
+            "color": "#f07b89"
           },
           "operator": {
             "color": "#d1883d"

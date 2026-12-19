@@ -13,6 +13,7 @@ LOUPE = AREA * ZOOM
 NEIGHBORHOOD = 4
 RING = "#ffffff"
 INK = "#1b1f24"
+MAX_MARKS = 7
 
 
 def load_photos():
@@ -75,3 +76,28 @@ def loupe(photo, x, y):
     mask = Image.new("L", (LOUPE, LOUPE), 0)
     ImageDraw.Draw(mask).ellipse((0, 0, LOUPE - 1, LOUPE - 1), fill=255)
     return zoomed, mask
+
+
+def assign(options):
+    slots = {}
+
+    def place(name, seen):
+        for path in options[name]:
+            if path in seen:
+                continue
+            seen.add(path)
+            taken = slots.setdefault(path, [])
+            if len(taken) < MAX_MARKS:
+                taken.append(name)
+                return True
+            for other in list(taken):
+                if place(other, seen):
+                    taken.remove(other)
+                    taken.append(name)
+                    return True
+        return False
+
+    for name in sorted(options, key=lambda n: len(options[n])):
+        if not place(name, set()):
+            return None, name
+    return slots, None

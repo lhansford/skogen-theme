@@ -14,7 +14,9 @@ from typing import NamedTuple
 
 from PIL import ImageDraw
 
-from sources import INK, RING, ROOT, best_pixel, find_pixels, load_photos, loupe, palette_colors
+import findings
+from color import contrast, difference, hex_, hue_gap, lch, oklab
+from sources import INK, MAX_MARKS, RING, ROOT, assign, best_pixel, find_pixels, load_photos, loupe, palette_colors
 
 PALETTE = ROOT / "src/skogen/palette.gleam"
 OUT = ROOT / "tmp/suggestions.html"
@@ -35,6 +37,10 @@ NEUTRAL_LIGHTNESS = {
 }
 BIN = 0.025
 MIN_DIFFERENCE = 0.05
+SPREAD = 0.02
+REACHES = (0.03, 0.05)
+MAX_LIGHTNESS_SHIFT = 0.3
+MAX_FINDINGS = 5
 ANSI_ORDER = ["black", "red", "green", "yellow", "blue", "magenta", "cyan", "white"]
 CONTEXT = (640, 300)
 CONTEXT_RING = 16
@@ -91,45 +97,6 @@ class Pixel(NamedTuple):
     path_count: int
 
 
-def linear(channel):
-    c = channel / 255
-    return c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
-
-
-def oklab(rgb):
-    r, g, b = (linear(c) for c in rgb)
-    l = (0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b) ** (1 / 3)
-    m = (0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b) ** (1 / 3)
-    s = (0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b) ** (1 / 3)
-    return (
-        0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * s,
-        1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s,
-        0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s,
-    )
-
-
-def lch(lab):
-    l, a, b = lab
-    return l, math.hypot(a, b), math.degrees(math.atan2(b, a)) % 360
-
-
-def difference(x, y):
-    return math.dist(oklab(x), oklab(y))
-
-
-def contrast(x, y):
-    def luminance(rgb):
-        r, g, b = (linear(c) for c in rgb)
-        return 0.2126 * r + 0.7152 * g + 0.0722 * b
-
-    lx, ly = luminance(x) + 0.05, luminance(y) + 0.05
-    return max(lx, ly) / min(lx, ly)
-
-
-def hex_(rgb):
-    return "#%02x%02x%02x" % rgb
-
-
 def record(source, constructor):
     block = re.search(rf"pub const \w+ =\s*{constructor}\((.*?)\n\s*\)", source, re.S)[1]
     return {key: value.strip() for key, value in re.findall(r"(\w+):\s*([^,\n]+),", block)}
@@ -149,18 +116,36 @@ def palette_roles(colors, unset):
     fg = resolve("fg", "fg")
     syntax = {role: resolve(role, value) for role, value in record(source, "Syntax").items()} | {"fg": fg}
     ansi = {slot: resolve(slot, value) for slot, value in record(source, "Ansi").items()} | {"fg": fg}
-    return fg, syntax, ansi
+    return resolve("bg", "bg"), syntax, ansi
 
 
 def pixel_pool(photos):
-    pool = {}
+    pool, counts = {}, {}
     for path, photo in photos.items():
         for count, rgb in photo.getcolors(photo.width * photo.height):
             seen = pool.get(rgb, Pixel(0, path, 0))
             if count > seen.path_count:
                 seen = seen._replace(path=path, path_count=count)
             pool[rgb] = seen._replace(total=seen.total + count)
-    return pool
+            counts.setdefault(rgb, []).append((count, path))
+    where = {rgb: [path for _, path in sorted(found, reverse=True)] for rgb, found in counts.items()}
+    return pool, where
+
+
+class Homes:
+    def __init__(self, colors, where):
+        self.where = where
+        self.options = {n: where[rgb] for n, rgb in colors.items() if rgb in where}
+        self.paths = {}
+
+    def place(self, name, rgb):
+        if rgb not in self.where:
+            return None
+        slots, _ = assign(self.options | {name: self.where[rgb]})
+        path = next((p for p, names in (slots or {}).items() if name in names), None)
+        if path:
+            self.paths[rgb] = path
+        return path
 
 
 def target(name):
@@ -173,11 +158,7 @@ def target(name):
     return Target(0, lightness, COLORFUL, ANY_HUE)
 
 
-def hue_gap(a, b):
-    return abs((a - b + 180) % 360 - 180)
-
-
-def suggest(goal, pool, labs, avoid, count):
+def suggest(goal, pool, labs, avoid, count, fits):
     low, high = goal.lightness
     least, most = goal.chroma
     fits = []
@@ -199,7 +180,7 @@ def suggest(goal, pool, labs, avoid, count):
         picks = []
         for _, rgb in sorted(bins.values(), reverse=True):
             others = avoid + [labs[p] for p in picks]
-            if all(math.dist(labs[rgb], other) >= MIN_DIFFERENCE for other in others):
+            if all(math.dist(labs[rgb], other) >= MIN_DIFFERENCE for other in others) and fits(rgb):
                 picks.append(rgb)
                 if len(picks) == count:
                     return window, picks
@@ -266,11 +247,14 @@ def ansi_grid(slots, preview, name, background):
     return f'<table class="term" style="background:{hex_(background)}">' + "".join(rows) + "</table>"
 
 
-def card(name, rgb, source, colors, syntax, slots):
+def card(name, rgb, source, colors, syntax, slots, notes=()):
     preview = colors | {name: rgb}
     background = preview["background"]
-    nearest = min(colors, key=lambda n: difference(rgb, colors[n]))
-    path, image = source
+    nearest = min((n for n in colors if n != name), key=lambda n: difference(rgb, colors[n]))
+    photo = ""
+    if source:
+        path, image = source
+        photo = f'<figure class="photo"><img src="{image}" alt=""><figcaption>{html.escape(path.name)}</figcaption></figure>'
     l, c, h = lch(oklab(rgb))
     uses = [role for role, color in syntax.items() if color == name and role != "fg"]
     code = sample(CODE, syntax, preview, name, background) if uses else ""
@@ -283,29 +267,39 @@ def card(name, rgb, source, colors, syntax, slots):
     <p>Contrast on background: <b>{contrast(rgb, background):.2f}</b></p>
     <p>Nearest: {html.escape(nearest)} (ΔE {difference(rgb, colors[nearest]):.3f})</p>
     {f"<p>Syntax roles: {html.escape(', '.join(uses))}</p>" if uses else ""}
+    {"".join(f"<p>{html.escape(note)}</p>" for note in notes)}
     <pre>pub const {name} = "{hex_(rgb)}"</pre>
   </div>
-  <figure class="photo"><img src="{image}" alt=""><figcaption>{html.escape(path.name)}</figcaption></figure>
+  {photo}
   {code}
   {sample(TERMINAL, slots, preview, name, background)}
   {ansi_grid(slots, preview, name, background)}
 </article>"""
 
 
-def page(sections, colors):
+PLACEHOLDER_NOTE = "A code sample shows only when a syntax role uses the placeholder."
+FIX_NOTE = (
+    "Candidates are the pixels nearest to the current color that fix the finding and add no syntax or ANSI finding "
+    f"that this script can check. mise run sources can mark each one with at most {MAX_MARKS} colors per photo. "
+    "The first card of each color is the current color. A code sample shows only when a syntax role uses the color. "
+    "Run mise run build to confirm a change."
+)
+
+
+def page(sections, colors, title, note):
     chips = "".join(swatch(n, rgb) for n, rgb in colors.items())
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Skogen: placeholder suggestions</title>
+<title>Skogen: {html.escape(title.lower())}</title>
 <style>
 {STYLES.read_text()}</style>
 </head>
 <body>
-<h1>Placeholder suggestions</h1>
+<h1>{html.escape(title)}</h1>
 <p class="note">Each candidate is an exact pixel color from a source photo, so <code>mise run sources</code> can mark it.
-Text in the candidate color has a dotted underline. A code sample shows only when a syntax role uses the placeholder.</p>
+Text in the candidate color has a dotted underline. {html.escape(note)}</p>
 <h2>Current palette</h2>
 <div class="chips">{chips}</div>
 {"".join(sections)}
@@ -313,14 +307,28 @@ Text in the candidate color has a dotted underline. A code sample shows only whe
 </html>"""
 
 
-def main():
-    parser = argparse.ArgumentParser(description="Suggest source-photo colors for placeholder palette colors.")
-    parser.add_argument("names", nargs="*", help="placeholder colors to suggest for (default: all)")
-    parser.add_argument("--count", type=int, default=6, help="candidates per color")
-    args = parser.parse_args()
+def photo_sources(picks, homes, photos):
+    by_path = {}
+    for rgb in picks:
+        by_path.setdefault(homes.paths[rgb], set()).add(rgb)
+    sources = {}
+    for path, wanted in by_path.items():
+        photo = photos[path]
+        for rgb, positions in find_pixels(photo, wanted).items():
+            x, y = best_pixel(photo, positions, rgb)[1]
+            sources[rgb] = (path, context(photo, x, y))
+    return sources
 
+
+def write_page(sections, colors, title, note):
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    OUT.write_text(page(sections, colors, title, note))
+    print(f"Wrote {OUT.relative_to(ROOT)}")
+
+
+def suggest_placeholders(names, count):
     colors, unset = palette_colors()
-    names = args.names or unset
+    names = names or unset
     unknown = [n for n in names if n not in unset]
     if unknown:
         raise SystemExit(f"Not a placeholder color: {', '.join(unknown)}. Placeholders: {', '.join(unset)}.")
@@ -329,29 +337,20 @@ def main():
     _, syntax, slots = palette_roles(colors, unset)
 
     photos = load_photos()
-    pool = pixel_pool(photos)
+    pool, where = pixel_pool(photos)
+    homes = Homes(colors, where)
     labs = {rgb: oklab(rgb) for rgb in pool}
     avoid = [oklab(rgb) for rgb in colors.values()]
 
     results = {}
     for name in names:
         goal = target(name)
-        window, picks = suggest(goal, pool, labs, avoid, args.count)
+        window, picks = suggest(goal, pool, labs, avoid, count, lambda rgb: homes.place(name, rgb))
         avoid += [labs[rgb] for rgb in picks]
         results[name] = (goal, window, picks)
         print(f"{name} (hue window ±{window}°): " + ", ".join(hex_(p) for p in picks))
 
-    by_path = {}
-    for _, _, picks in results.values():
-        for rgb in picks:
-            by_path.setdefault(pool[rgb].path, set()).add(rgb)
-    sources = {}
-    for path, wanted in by_path.items():
-        photo = photos[path]
-        for rgb, positions in find_pixels(photo, wanted).items():
-            x, y = best_pixel(photo, positions, rgb)[1]
-            sources[rgb] = (path, context(photo, x, y))
-
+    sources = photo_sources([rgb for _, _, picks in results.values() for rgb in picks], homes, photos)
     sections = []
     for name, (goal, window, picks) in results.items():
         low, high = goal.lightness
@@ -360,13 +359,125 @@ def main():
         sections.append(
             f'<section><h2>{html.escape(name)}</h2>'
             f'<p class="note">Search: {aim}OKLCH lightness {low}–{high}, chroma {goal.chroma[0]}–{goal.chroma[1]}, '
-            f"ΔE ≥ {MIN_DIFFERENCE} from every palette color and from the candidates above. {len(picks)} found.</p>"
+            f"ΔE ≥ {MIN_DIFFERENCE} from every palette color and from the candidates above, "
+            f"that mise run sources can mark with at most {MAX_MARKS} colors per photo. {len(picks)} found.</p>"
             f'<div class="cards">{cards}</div></section>'
         )
+    write_page(sections, colors, "Placeholder suggestions", PLACEHOLDER_NOTE)
 
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(page(sections, colors))
-    print(f"Wrote {OUT.relative_to(ROOT)}")
+
+def fixes(finding, name, colors, checks, limits, pool, labs, count, homes):
+    guards = [check for check in checks if name in check.names and check.passes(colors, limits)]
+    others = [oklab(rgb) for n, rgb in colors.items() if n != name]
+    origin = oklab(colors[name])
+    ranked = sorted(pool, key=lambda p: math.dist(labs[p], origin))
+    picks = []
+    for reach in REACHES:
+        for rgb in ranked:
+            lab = labs[rgb]
+            if abs(lab[0] - origin[0]) > MAX_LIGHTNESS_SHIFT or math.dist(lab[1:], origin[1:]) > reach:
+                continue
+            if rgb in picks or any(math.dist(lab, labs[p]) < SPREAD for p in picks):
+                continue
+            trial = colors | {name: rgb}
+            if not finding.passes(trial, limits):
+                continue
+            if any(math.dist(lab, other) < MIN_DIFFERENCE for other in others):
+                continue
+            if all(guard.passes(trial, limits) for guard in guards) and homes.place(name, rgb):
+                picks.append(rgb)
+                if len(picks) == count:
+                    return reach, picks
+    return REACHES[-1], picks
+
+
+def fix_card(name, rgb, finding, found, colors, limits, source, syntax, slots):
+    trial = colors | {name: rgb}
+    also = [
+        other.title()
+        for other in found
+        if other is not finding and name in other.names
+        and not other.passes(colors, limits) and other.passes(trial, limits)
+    ]
+    notes = [f"Replaces {name} {hex_(colors[name])} (ΔE {difference(rgb, colors[name]):.3f})"]
+    notes += [f"Also fixes: {line}" for line in also]
+    return card(name, rgb, source, colors, syntax, slots, notes)
+
+
+def suggest_fixes(count):
+    colors, unset = palette_colors()
+    bg, syntax, slots = palette_roles(colors, unset)
+    found, skipped = findings.parse(findings.build_lines(), colors)
+    for line in skipped:
+        print(f"skipped, a color is not a palette color: {line}")
+    if not found:
+        raise SystemExit("mise run build reports no finding that this script can fix.")
+    checks, limits = findings.model(syntax, slots, bg, colors)
+    batch = found[:MAX_FINDINGS]
+    print(f"{len(found)} findings. Suggesting fixes for the first {len(batch)}.")
+
+    photos = load_photos()
+    pool, where = pixel_pool(photos)
+    homes = Homes(colors, where)
+    labs = {rgb: oklab(rgb) for rgb in pool}
+
+    results = []
+    for finding in batch:
+        print(finding.title())
+        options = []
+        for name in finding.names:
+            if name == bg:
+                continue
+            reach, picks = fixes(finding, name, colors, checks, limits, pool, labs, count, homes)
+            print(f"  {name} (reach {reach}): " + (", ".join(hex_(p) for p in picks) or "no candidate"))
+            options.append((name, reach, picks))
+        results.append((finding, options))
+
+    originals = [colors[name] for _, options in results for name, _, _ in options]
+    for name, rgb in colors.items():
+        if rgb in originals:
+            homes.place(name, rgb)
+    picks = [p for _, options in results for _, _, picks in options for p in picks]
+    sources = photo_sources(picks + [rgb for rgb in originals if rgb in homes.paths], homes, photos)
+    sections = []
+    for number, (finding, options) in enumerate(results, 1):
+        groups = []
+        for name, reach, picks in options:
+            current = card(name, colors[name], sources.get(colors[name]), colors, syntax, slots, ["Current color"])
+            cards = current + "".join(
+                fix_card(name, rgb, finding, found, colors, limits, sources[rgb], syntax, slots) for rgb in picks
+            )
+            body = f'<div class="cards">{cards}</div>'
+            if not picks:
+                body += '<p class="note">No candidate found.</p>'
+            search = (
+                f'<p class="note">Search: OKLab a/b within {reach} of the current color, '
+                f"lightness within {MAX_LIGHTNESS_SHIFT}. {len(picks)} found.</p>"
+            )
+            groups.append(f"<h3>Change {html.escape(name)} <code>{hex_(colors[name])}</code></h3>{search}{body}")
+        lines = "<br>".join(html.escape(line) for line in finding.lines)
+        sections.append(
+            f"<section><h2>Finding {number} of {len(found)}</h2>"
+            f'<p class="note">{lines}</p>{"".join(groups)}</section>'
+        )
+    write_page(sections, colors, "Finding fixes", FIX_NOTE)
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Suggest source-photo colors for placeholder palette colors.")
+    parser.add_argument("names", nargs="*", help="placeholder colors to suggest for (default: all)")
+    parser.add_argument("--count", type=int, help="candidates per color (default: 6, or 3 with --fix)")
+    parser.add_argument(
+        "--fix", action="store_true",
+        help=f"suggest colors that fix the first {MAX_FINDINGS} legibility and harmony findings of mise run build",
+    )
+    args = parser.parse_args()
+    if args.fix and args.names:
+        parser.error("--fix takes no color names")
+    if args.fix:
+        suggest_fixes(args.count or 3)
+    else:
+        suggest_placeholders(args.names, args.count or 6)
 
 
 if __name__ == "__main__":

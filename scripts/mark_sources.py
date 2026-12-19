@@ -4,7 +4,7 @@
 # ///
 from PIL import Image, ImageDraw, ImageFont
 
-from sources import INK, LOUPE, RING, ROOT, best_pixel, find_pixels, load_photos, loupe, palette_colors
+from sources import INK, LOUPE, MAX_MARKS, RING, ROOT, assign, best_pixel, find_pixels, load_photos, loupe, palette_colors
 
 OUT = ROOT / "docs/images"
 FONT = ROOT / "scripts/fonts/MapleMono-NF-LightItalic.ttf"
@@ -12,7 +12,6 @@ FONT = ROOT / "scripts/fonts/MapleMono-NF-LightItalic.ttf"
 RING_WIDTH = 4
 RADIUS = LOUPE // 2 + RING_WIDTH
 LINE_WIDTH = 4
-MAX_MARKS = 7
 PANEL = 540
 PANEL_MARGIN = 40
 SWATCH = 110
@@ -73,40 +72,17 @@ def candidates(photos, colors):
     return found
 
 
-def assign(options):
-    slots = {}
-
-    def place(name, seen):
-        for path in sorted(options[name], key=lambda p: options[name][p]):
-            if path in seen:
-                continue
-            seen.add(path)
-            taken = slots.setdefault(path, [])
-            if len(taken) < MAX_MARKS:
-                taken.append(name)
-                return True
-            for other in list(taken):
-                if place(other, seen):
-                    taken.remove(other)
-                    taken.append(name)
-                    return True
-        return False
-
-    for name in sorted(options, key=lambda n: len(options[n])):
-        if not place(name, set()):
-            photos = ", ".join(path.name for path in options[name])
-            raise SystemExit(
-                f"Cannot place {name}: found in {photos}, and each of these photos already has "
-                f"{MAX_MARKS} colors. Add a source photo that holds {name}, or raise MAX_MARKS."
-            )
-    return slots
-
-
 def main():
     colors, unset = palette_colors()
     photos = load_photos()
     options = candidates(photos, colors)
-    slots = assign(options)
+    slots, unplaced = assign({n: sorted(paths, key=paths.get) for n, paths in options.items()})
+    if unplaced:
+        photos = ", ".join(path.name for path in options[unplaced])
+        raise SystemExit(
+            f"Cannot place {unplaced}: found in {photos}, and each of these photos already has "
+            f"{MAX_MARKS} colors. Add a source photo that holds {unplaced}, or raise MAX_MARKS."
+        )
     OUT.mkdir(parents=True, exist_ok=True)
     for old in OUT.glob("*.webp"):
         old.unlink()
